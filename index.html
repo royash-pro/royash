@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royash — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07070A',
+            royal: '#1E3A8A',
+            amethyst: '#581C87',
+            gold: {
+              light: '#F3E5AB',
+              DEFAULT: '#D4AF37',
+              dark: '#AA771C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #07070A;
+      color: #F4F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA771C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #AA771C 100%);
+      color: #07070A;
+      transition: all 0.3s ease;
+    }
+    .gold-btn:hover {
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      transition: all 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 10px 35px -10px rgba(88, 28, 135, 0.35);
+      transform: translateY(-4px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Ambient Glow Background (Biru & Ungu) -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-royal/30 blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[560px] h-[560px] rounded-full bg-amethyst/30 blur-[150px]"></div>
+    <div class="absolute -bottom-40 left-1/4 w-[500px] h-[500px] rounded-full bg-indigo-950/40 blur-[140px]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/70 border-b border-amber-500/15">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="font-serif text-2xl font-bold tracking-wider gold-gradient-text">ROYASH.</a>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-300">
+        <a href="#work" class="hover:text-amber-300 transition">Karya</a>
+        <a href="#expertise" class="hover:text-amber-300 transition">Keahlian</a>
+        <a href="#about" class="hover:text-amber-300 transition">Tentang</a>
+      </nav>
+
+      <a href="#contact" class="px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-amber-400/50 text-amber-200 hover:bg-amber-400/10 transition">
+        Hubungi Saya
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-6 pt-24 pb-28 md:pt-32 md:pb-36">
+    <div class="grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7 space-y-6 reveal active">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-purple-500/30 bg-purple-950/30 text-xs text-purple-200 tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          Tersedia untuk Proyek & Kolaborasi
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          Merancang Pengalaman Digital yang <span class="gold-gradient-text italic">Elegan & Berkelas.</span>
+        </h1>
+
+        <p class="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
+          Halo, saya <strong class="text-zinc-200 font-medium">Royash</strong>. Fokus membangun antarmuka web modern dan solusi digital yang memadukan estetika visual dengan performa tinggi.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#work" class="gold-btn px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide">
+            Lihat Portofolio
+          </a>
+          <a href="#contact" class="px-7 py-3.5 rounded-full text-sm font-medium border border-blue-400/30 bg-blue-950/25 text-blue-100 hover:border-amber-400/50 transition">
+            Diskusi Proyek
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual Abstrak Kosmik -->
+      <div class="md:col-span-5 flex justify-center reveal active">
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-royal via-amethyst to-amber-500/40 blur-2xl opacity-60"></div>
+          <div class="relative w-full h-full rounded-3xl glass-card p-6 flex flex-col justify-between border border-amber-400/30">
+            <div class="flex justify-between items-center">
+              <span class="text-xs uppercase tracking-widest text-amber-300/80">Portfolio 2026</span>
+              <span class="w-3 h-3 rounded-full bg-gradient-to-r from-amber-200 to-amber-500"></span>
+            </div>
+            <div class="my-auto text-center space-y-2">
+              <p class="font-serif text-5xl font-bold gold-gradient-text">R.</p>
+              <p class="text-xs text-zinc-400 tracking-widest uppercase">Web Dev & UI/UX</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-center">
+              <div>
+                <p class="text-sm font-semibold text-amber-300">10+</p>
+                <p class="text-[11px] text-zinc-400">Proyek</p>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-blue-300">UI/UX</p>
+                <p class="text-[11px] text-zinc-400">Desain</p>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-purple-300">Web</p>
+                <p class="text-[11px] text-zinc-400">Modern</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Works -->
+  <section id="work" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-400 mb-2">Karya Pilihan</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold">Proyek Unggulan</h2>
+      </div>
+      <div class="flex gap-2 text-xs">
+        <button onclick="filterProjects('all')" class="filter-btn px-4 py-2 rounded-full border border-amber-400/50 bg-amber-400/10 text-amber-200">Semua</button>
+        <button onclick="filterProjects('web')" class="filter-btn px-4 py-2 rounded-full border border-white/10 text-zinc-400 hover:text-white">Web Dev</button>
+        <button onclick="filterProjects('ui')" class="filter-btn px-4 py-2 rounded-full border border-white/10 text-zinc-400 hover:text-white">UI/UX</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Project 1 -->
+      <article class="project-card glass-card rounded-2xl overflow-hidden reveal" data-category="web">
+        <div class="h-56 bg-gradient-to-br from-blue-950 via-indigo-950 to-purple-950 p-6 flex items-end relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-amber-500/20 blur-2xl"></div>
+          <span class="px-3 py-1 rounded-full text-xs bg-obsidian/70 border border-amber-400/30 text-amber-300">Web Development</span>
+        </div>
+        <div class="p-6 space-y-3">
+          <h3 class="font-serif text-2xl font-semibold text-zinc-100">Aether Luxury Commerce</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Platform e-commerce modern dengan tampilan gelap eksklusif, animasi halus, dan sistem katalog responsif.</p>
+          <div class="pt-2 flex items-center justify-between text-xs text-zinc-400">
+            <span>HTML • Tailwind • JavaScript</span>
+            <a href="#contact" class="text-amber-300 hover:underline">Detail Proyek →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card glass-card rounded-2xl overflow-hidden reveal" data-category="ui">
+        <div class="h-56 bg-gradient-to-br from-purple-950 via-slate-900 to-blue-950 p-6 flex items-end relative overflow-hidden">
+          <div class="absolute -left-8 -top-8 w-40 h-40 rounded-full bg-purple-500/25 blur-2xl"></div>
+          <span class="px-3 py-1 rounded-full text-xs bg-obsidian/70 border border-purple-400/30 text-purple-200">UI/UX Design</span>
+        </div>
+        <div class="p-6 space-y-3">
+          <h3 class="font-serif text-2xl font-semibold text-zinc-100">Nova Fintech Dashboard</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Desain sistem manajemen aset dan analitik keuangan berbasis dark-mode dengan visualisasi data interaktif.</p>
+          <div class="pt-2 flex items-center justify-between text-xs text-zinc-400">
+            <span>Figma • Design System</span>
+            <a href="#contact" class="text-amber-300 hover:underline">Detail Proyek →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section id="expertise" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+    <div class="mb-12 reveal">
+      <p class="text-xs uppercase tracking-[0.2em] text-amber-400 mb-2">Spesialisasi</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold">Layanan & Keahlian</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="glass-card p-7 rounded-2xl space-y-3 reveal">
+        <div class="w-10 h-10 rounded-lg bg-blue-950/80 border border-blue-400/30 flex items-center justify-center text-amber-300 font-serif font-bold">01</div>
+        <h3 class="font-serif text-xl font-semibold">Frontend Development</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Membangun website cepat, responsif, dan terstruktur rapi menggunakan standar web modern.</p>
+      </div>
+
+      <div class="glass-card p-7 rounded-2xl space-y-3 reveal">
+        <div class="w-10 h-10 rounded-lg bg-purple-950/80 border border-purple-400/30 flex items-center justify-center text-amber-300 font-serif font-bold">02</div>
+        <h3 class="font-serif text-xl font-semibold">UI/UX Interface</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Merancang tampilan antarmuka yang intuitif dengan perhatian tinggi pada tipografi dan hierarki visual.</p>
+      </div>
+
+      <div class="glass-card p-7 rounded-2xl space-y-3 reveal">
+        <div class="w-10 h-10 rounded-lg bg-amber-950/50 border border-amber-400/30 flex items-center justify-center text-amber-300 font-serif font-bold">03</div>
+        <h3 class="font-serif text-xl font-semibold">Landing Page Bisnis</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Halaman profil dan promosi brand yang dirancang untuk meningkatkan kredibilitas serta konversi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Contact -->
+  <section id="about" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+    <div id="contact" class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden reveal">
+      <div class="absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-amethyst/30 blur-3xl pointer-events-none"></div>
+      <div class="max-w-2xl space-y-6 relative z-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-400">Mari Berkolaborasi</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-snug">
+          Punya ide proyek menarik? Mari wujudkan bersama.
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+          Saya terbuka untuk proyek freelance, pembuatan website portofolio, maupun kolaborasi pengembangan produk digital.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button onclick="copyEmail()" class="gold-btn px-6 py-3 rounded-full text-sm font-semibold">
+            Salin Email Saya
+          </button>
+          <a href="https://github.com/royash-pro" target="_blank" class="px-6 py-3 rounded-full text-sm border border-white/15 hover:border-amber-400/50 transition">
+            GitHub Profile
+          </a>
+        </div>
+        <p id="copy-toast" class="text-xs text-amber-300 hidden">✓ Alamat email berhasil disalin ke clipboard!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8 text-center text-xs text-zinc-500">
+    <p>© 2026 <span class="text-amber-300/80">Royash</span>. Dirancang dengan sentuhan Hitam, Biru, Ungu & Emas.</p>
+  </footer>
+
+  <script>
+    // Animasi muncul saat di-scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Filter kategori proyek
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Salin email
+    function copyEmail() {
+      navigator.clipboard.writeText('royash.pro@example.com');
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+  </script>
+</body>
+</html>
