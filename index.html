@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raihan Ash Sidiq — Network & Cybersecurity Portfolio</title>
+  <title>Raihan Ash Sidiq — Cosmic Network & Cybersecurity Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -15,9 +15,10 @@
           fontFamily: {
             serif: ['"Playfair Display"', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            obsidian: '#07070A',
+            obsidian: '#050508',
             royal: '#1E3A8A',
             amethyst: '#581C87',
             cyber: {
@@ -32,64 +33,193 @@
   </script>
   <style>
     body {
-      background-color: #07070A;
+      background-color: #050508;
       color: #F4F4F6;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
     }
+
+    /* Progress Bar Scroll */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #38BDF8, #818CF8, #A855F7);
+      z-index: 100;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+      transition: width 0.1s ease-out;
+    }
+
+    /* Grid Arsitektur Halus */
+    .bg-cyber-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 50%, transparent 100%);
+    }
+
+    /* Animasi Gradasi Teks */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
     .accent-gradient-text {
-      background: linear-gradient(135deg, #E0F2FE 0%, #38BDF8 50%, #A855F7 100%);
+      background: linear-gradient(135deg, #E0F2FE, #38BDF8, #A855F7, #38BDF8);
+      background-size: 250% 250%;
+      animation: gradientShift 6s ease infinite;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .accent-btn {
       background: linear-gradient(135deg, #38BDF8 0%, #6366F1 55%, #9333EA 100%);
       color: #FFFFFF;
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .accent-btn:hover {
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
-      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px) scale(1.02);
     }
+
+    /* Glass Card + Spotlight + 3D Tilt */
     .glass-card {
-      background: rgba(255, 255, 255, 0.03);
+      position: relative;
+      background: rgba(13, 15, 26, 0.55);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      transition: all 0.35s ease;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.25s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.11),
+        rgba(168, 85, 247, 0.05) 40%,
+        transparent 80%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .glass-card:hover::before {
+      opacity: 1;
     }
     .glass-card:hover {
       border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 10px 35px -10px rgba(88, 28, 135, 0.4);
-      transform: translateY(-4px);
+      box-shadow: 0 15px 40px -12px rgba(88, 28, 135, 0.45);
     }
+
+    /* Kursor Typewriter */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: #38BDF8;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    /* Animasi Orbit Satelit & Planet */
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-orbit {
+      animation: orbitSpin 22s linear infinite;
+    }
+    .animate-orbit-reverse {
+      animation: orbitSpinReverse 30s linear infinite;
+    }
+
+    /* Animasi Garis Koneksi Topologi */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    .animate-flow {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 2.5s linear infinite;
+    }
+
+    /* Animasi Gelombang Sinyal Satelit */
+    @keyframes signalPulse {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .animate-signal {
+      transform-origin: center;
+      animation: signalPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(28px) scale(0.98);
+      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.active {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
   </style>
 </head>
 <body class="relative antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Ambient Glow Background (Biru & Ungu) -->
+  <!-- Garis Progres Scroll -->
+  <div id="scroll-progress"></div>
+
+  <!-- Latar Belakang Luar Angkasa + Jaringan Interaktif -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-    <div class="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-royal/35 blur-[140px]"></div>
-    <div class="absolute top-1/3 -right-40 w-[560px] h-[560px] rounded-full bg-amethyst/35 blur-[150px]"></div>
-    <div class="absolute -bottom-40 left-1/4 w-[500px] h-[500px] rounded-full bg-indigo-950/45 blur-[140px]"></div>
+    <div class="absolute inset-0 bg-cyber-grid"></div>
+    <!-- Canvas Bintang, Meteor & Simpul Jaringan -->
+    <canvas id="space-network-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    <!-- Pendaran Nebula Kosmik (Biru & Ungu) -->
+    <div class="absolute -top-36 -left-32 w-[560px] h-[560px] rounded-full bg-royal/30 blur-[150px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-amethyst/30 blur-[160px]"></div>
+    <div class="absolute -bottom-40 left-1/4 w-[520px] h-[520px] rounded-full bg-indigo-950/45 blur-[150px]"></div>
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/70 border-b border-sky-400/15">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/75 border-b border-sky-400/15">
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#" class="font-serif text-2xl font-bold tracking-wider accent-gradient-text">RAIHAN.</a>
+      <a href="#" class="flex items-center gap-2.5 group">
+        <!-- Ikon Orbit Mini di Logo -->
+        <span class="relative flex h-3 w-3 items-center justify-center">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-60"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-gradient-to-tr from-sky-400 to-purple-500"></span>
+        </span>
+        <span class="font-serif text-2xl font-bold tracking-wider accent-gradient-text">RAIHAN.</span>
+      </a>
       
-      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-300">
-        <a href="#keahlian" class="hover:text-sky-300 transition">Sertifikasi & Keahlian</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-300">
+        <a href="#pengalaman" class="hover:text-sky-300 transition">Pengalaman PKL</a>
+        <a href="#keahlian" class="hover:text-sky-300 transition">Sertifikasi</a>
         <a href="#tools" class="hover:text-sky-300 transition">Tools & Lab</a>
         <a href="#proyek" class="hover:text-sky-300 transition">Studi Kasus</a>
       </nav>
@@ -101,40 +231,69 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+  <section class="relative max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
     <div class="grid md:grid-cols-12 gap-12 items-center">
       <div class="md:col-span-7 space-y-6 reveal active">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-purple-400/30 bg-purple-950/35 text-xs text-purple-200 tracking-wide">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-purple-400/30 bg-purple-950/35 text-xs text-purple-200 tracking-wide">
           <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-          Siswa Kelas XII • SMKIT Ihsanul Fikri
+          Siswa Kelas XII TJKT • SMKIT Ihsanul Fikri
         </div>
 
         <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
           Raihan <span class="accent-gradient-text italic">Ash Sidiq</span>
         </h1>
 
+        <!-- Animasi Typewriter -->
+        <div class="h-7 flex items-center font-mono text-sm sm:text-base text-sky-300">
+          <span class="text-purple-400 mr-2">&gt;</span>
+          <span id="typewriter-text"></span><span class="typing-cursor"></span>
+        </div>
+
         <p class="text-zinc-300 text-base sm:text-lg max-w-xl leading-relaxed">
-          Calon mahasiswa <strong class="text-sky-300 font-medium">Teknik Jaringan Komputer dan Telekomunikasi</strong> dengan fokus pada rekayasa jaringan, administrasi MikroTik & Cisco, serta keamanan siber dasar.
+          Calon mahasiswa <strong class="text-sky-300 font-medium">Teknik Jaringan Komputer dan Telekomunikasi</strong> yang saat ini menempuh Praktik Kerja Lapangan (PKL) bersama mitra industri <strong class="text-purple-300 font-medium">Gamelab Indonesia</strong>, berfokus pada rekayasa jaringan MikroTik, Cisco, dan keamanan siber.
         </p>
 
         <div class="pt-2 flex flex-wrap items-center gap-4">
           <a href="https://wa.me/6282265493361" target="_blank" class="accent-btn px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide">
             WhatsApp Saya
           </a>
-          <a href="#keahlian" class="px-7 py-3.5 rounded-full text-sm font-medium border border-indigo-400/30 bg-indigo-950/30 text-indigo-100 hover:border-sky-400/50 transition">
-            Lihat Sertifikasi
+          <a href="#pengalaman" class="px-7 py-3.5 rounded-full text-sm font-medium border border-indigo-400/30 bg-indigo-950/30 text-indigo-100 hover:border-sky-400/50 transition">
+            Pengalaman PKL
           </a>
         </div>
       </div>
 
-      <!-- Kartu Ringkasan Identitas -->
-      <div class="md:col-span-5 flex justify-center reveal active">
-        <div class="relative w-full max-w-sm">
+      <!-- Kartu Identitas + Cincin Orbit Satelit -->
+      <div class="md:col-span-5 flex justify-center reveal active animate-float">
+        <div class="relative w-full max-w-sm flex items-center justify-center">
+          
+          <!-- Hiasan Luar Angkasa: Cincin Orbit Berputar & Satelit di Belakang Kartu -->
+          <div class="absolute w-[370px] h-[370px] sm:w-[410px] sm:h-[410px] rounded-full border border-dashed border-sky-400/20 animate-orbit pointer-events-none">
+            <!-- Ikon Satelit Mini yang Mengorbit -->
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-obsidian p-1.5 rounded-full border border-sky-400/50 shadow-[0_0_12px_rgba(56,189,248,0.6)]">
+              <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 7L9 3 5 7l4 4m4-4l4 4-4 4m0-8l3-3m-7 7l-3 3m11 4a7 7 0 0 1-7 7"/>
+              </svg>
+            </div>
+            <!-- Planet / Node Ungu di Sisi Sebaliknya -->
+            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-purple-500 to-sky-300 shadow-[0_0_12px_rgba(168,85,247,0.8)]"></div>
+          </div>
+
+          <!-- Cincin Orbit Kedua (Berlawanan Arah) -->
+          <div class="absolute w-[310px] h-[310px] sm:w-[340px] sm:h-[340px] rounded-full border border-purple-400/15 animate-orbit-reverse pointer-events-none">
+            <div class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38BDF8]"></div>
+          </div>
+
           <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-royal via-amethyst to-sky-500/35 blur-2xl opacity-55"></div>
-          <div class="relative w-full rounded-3xl glass-card p-7 flex flex-col justify-between border border-sky-400/25 space-y-6">
+          
+          <!-- Kartu Utama -->
+          <div class="relative w-full rounded-3xl glass-card tilt-card p-7 flex flex-col justify-between border border-sky-400/25 space-y-6">
             <div class="flex justify-between items-center border-b border-white/10 pb-4">
-              <span class="text-xs uppercase tracking-widest text-sky-300">Identitas Peserta</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-blue-950/80 border border-blue-400/30 text-blue-200">TJKT</span>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-xs uppercase tracking-widest text-sky-300">Identitas Peserta</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-blue-950/80 border border-blue-400/30 text-blue-200">XII TJKT</span>
             </div>
             
             <div class="space-y-3 text-sm">
@@ -147,6 +306,10 @@
                 <p class="font-medium text-zinc-100">Kelas XII — SMKIT Ihsanul Fikri</p>
               </div>
               <div>
+                <p class="text-xs text-zinc-400">Mitra PKL Industri</p>
+                <p class="font-medium text-purple-300">Gamelab Indonesia</p>
+              </div>
+              <div>
                 <p class="text-xs text-zinc-400">Domisili</p>
                 <p class="font-medium text-zinc-100">Purworejo, Jawa Tengah</p>
               </div>
@@ -157,20 +320,84 @@
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-center">
-              <div>
+              <div class="p-2 rounded-xl bg-white/[0.03]">
                 <p class="text-xs font-semibold text-sky-300">MTCNA</p>
                 <p class="text-[10px] text-zinc-400">2026–2029</p>
               </div>
-              <div>
+              <div class="p-2 rounded-xl bg-white/[0.03]">
                 <p class="text-xs font-semibold text-indigo-300">MTCRE</p>
                 <p class="text-[10px] text-zinc-400">2026–2029</p>
               </div>
-              <div>
+              <div class="p-2 rounded-xl bg-white/[0.03]">
                 <p class="text-xs font-semibold text-purple-300">EHE</p>
                 <p class="text-[10px] text-zinc-400">Security</p>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ringkasan Proyek & Pengalaman Praktik Nyata (PKL) -->
+  <section id="pengalaman" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+    <div class="mb-12 reveal">
+      <p class="text-xs uppercase tracking-[0.2em] text-sky-400 mb-2">Pengalaman Industri</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold">Ringkasan Proyek & Praktik Nyata</h2>
+    </div>
+
+    <div class="glass-card rounded-3xl p-8 sm:p-10 relative overflow-hidden reveal">
+      <!-- Hiasan Satelit & Gelombang Sinyal di Pojok Kanan Atas -->
+      <svg class="hidden sm:block absolute right-6 top-6 w-28 h-28 opacity-25 pointer-events-none" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="18" stroke="#38BDF8" stroke-width="1.2" class="animate-signal"/>
+        <circle cx="60" cy="60" r="32" stroke="#A855F7" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="60" cy="60" r="46" stroke="#38BDF8" stroke-width="0.8" stroke-dasharray="2 6"/>
+        <circle cx="60" cy="60" r="5" fill="#38BDF8"/>
+      </svg>
+
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-white/10 pb-8 relative z-10">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/70 border border-sky-400/30 text-xs text-sky-300 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
+            Sedang Berlangsung • Praktik Kerja Lapangan (PKL)
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-zinc-100 pt-1">
+            Peserta PKL Industri — Bidang Jaringan & Teknologi
+          </h3>
+          <p class="text-sm text-purple-300 font-medium">
+            Kolaborasi SMKIT Ihsanul Fikri × Mitra Industri Gamelab Indonesia
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-zinc-300">Kelas XII TJKT</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sky-300">Industry-Based Project</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 pt-8 relative z-10">
+        <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2 hover:border-sky-400/40 transition">
+          <p class="font-mono text-xs text-sky-400">01 // IMPLEMENTASI INFRASTRUKTUR</p>
+          <h4 class="font-semibold text-zinc-100 text-base">Perancangan & Simulasi Jaringan</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Menerapkan standar konfigurasi jaringan skala produksi meliputi manajemen routing, segmentasi trafik, dan optimasi bandwidth berbasis skenario studi kasus industri.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2 hover:border-indigo-400/40 transition">
+          <p class="font-mono text-xs text-indigo-400">02 // STANDAR KERJA PROFESIONAL</p>
+          <h4 class="font-semibold text-zinc-100 text-base">Workflow & Dokumentasi Teknis</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Terbiasa bekerja dengan target proyek terstruktur di bawah bimbingan mentor Gamelab Indonesia, termasuk penyusunan topologi dan laporan troubleshooting sistematis.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2 hover:border-purple-400/40 transition">
+          <p class="font-mono text-xs text-purple-400">03 // KEAMANAN & SERVER</p>
+          <h4 class="font-semibold text-zinc-100 text-base">Administrasi Sistem & Hardening</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Pengelolaan layanan Linux Server dan penerapan kebijakan keamanan jaringan dasar untuk menjaga keandalan serta integritas lalu lintas data.
+          </p>
         </div>
       </div>
     </div>
@@ -183,14 +410,15 @@
         <p class="text-xs uppercase tracking-[0.2em] text-sky-400 mb-2">Kompetensi Teknis</p>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold">Sertifikasi & Keahlian</h2>
       </div>
-      <a href="https://mikrotik.com/certificates" target="_blank" class="text-xs text-sky-300 hover:underline">
-        Validasi Sertifikat MikroTik Resmi ↗
+      <a href="https://mikrotik.com/certificates" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-sky-300 hover:underline">
+        <span>Validasi Sertifikat MikroTik Resmi</span>
+        <span>↗</span>
       </a>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- MTCNA -->
-      <div class="glass-card p-7 rounded-2xl flex flex-col justify-between space-y-5 reveal">
+      <div class="glass-card tilt-card p-7 rounded-2xl flex flex-col justify-between space-y-5 reveal">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="px-3 py-1 rounded-lg bg-blue-950/80 border border-sky-400/30 text-sky-300 font-semibold text-xs tracking-wider">MTCNA</span>
@@ -208,11 +436,16 @@
             <span>Terbit / Berlaku:</span>
             <span class="text-zinc-200">11 Apr 2026 (3 Tahun)</span>
           </div>
+          <div class="pt-1">
+            <a href="MTCNA_Raihan_Ash_Sidiq.pdf" target="_blank" class="text-sky-300 hover:underline inline-flex items-center gap-1">
+              Lihat Berkas Sertifikat (PDF) ↗
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- MTCRE -->
-      <div class="glass-card p-7 rounded-2xl flex flex-col justify-between space-y-5 reveal">
+      <div class="glass-card tilt-card p-7 rounded-2xl flex flex-col justify-between space-y-5 reveal">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="px-3 py-1 rounded-lg bg-purple-950/80 border border-purple-400/30 text-purple-200 font-semibold text-xs tracking-wider">MTCRE</span>
@@ -230,15 +463,20 @@
             <span>Terbit / Berlaku:</span>
             <span class="text-zinc-200">13 Mei 2026 (3 Tahun)</span>
           </div>
+          <div class="pt-1">
+            <a href="MTCRE_Raihan_Ash_Sidiq.pdf" target="_blank" class="text-purple-300 hover:underline inline-flex items-center gap-1">
+              Lihat Berkas Sertifikat (PDF) ↗
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- EHE -->
-      <div class="glass-card p-7 rounded-2xl flex flex-col justify-between space-y-5 reveal">
+      <div class="glass-card tilt-card p-7 rounded-2xl flex flex-col justify-between space-y-5 reveal">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="px-3 py-1 rounded-lg bg-indigo-950/80 border border-indigo-400/30 text-indigo-200 font-semibold text-xs tracking-wider">EHE</span>
-            <span class="text-xs text-zinc-500">03</span>
+            <span class="text-xs font-mono text-zinc-500">03</span>
           </div>
           <h3 class="font-serif text-xl font-semibold">Ethical Hacking Essentials</h3>
           <p class="text-sm text-zinc-400 leading-relaxed">Pemahaman fundamental keamanan informasi, identifikasi kerentanan sistem, serta mitigasi ancaman siber.</p>
@@ -249,20 +487,20 @@
       </div>
 
       <!-- CISCO -->
-      <div class="glass-card p-7 rounded-2xl space-y-3 reveal">
+      <div class="glass-card tilt-card p-7 rounded-2xl space-y-3 reveal">
         <div class="flex items-center justify-between">
           <span class="px-3 py-1 rounded-lg bg-blue-950/80 border border-blue-400/30 text-blue-200 font-semibold text-xs tracking-wider">CISCO</span>
-          <span class="text-xs text-zinc-500">04</span>
+          <span class="text-xs font-mono text-zinc-500">04</span>
         </div>
         <h3 class="font-serif text-xl font-semibold">Cisco Networking</h3>
         <p class="text-sm text-zinc-400 leading-relaxed">Implementasi VLAN, Inter-VLAN Routing, switching enterprise, subnetting, dan simulasi topologi skala menengah.</p>
       </div>
 
       <!-- MIKROTIK -->
-      <div class="glass-card p-7 rounded-2xl space-y-3 reveal sm:col-span-2 lg:col-span-2">
+      <div class="glass-card tilt-card p-7 rounded-2xl space-y-3 reveal sm:col-span-2 lg:col-span-2">
         <div class="flex items-center justify-between">
           <span class="px-3 py-1 rounded-lg bg-purple-950/80 border border-purple-400/30 text-purple-200 font-semibold text-xs tracking-wider">MIKROTIK</span>
-          <span class="text-xs text-zinc-500">05</span>
+          <span class="text-xs font-mono text-zinc-500">05</span>
         </div>
         <h3 class="font-serif text-xl font-semibold">MikroTik Infrastructure & Administration</h3>
         <p class="text-sm text-zinc-400 leading-relaxed">Pengelolaan infrastruktur jaringan berbasis MikroTik secara menyeluruh, mulai dari load balancing multi-ISP, hotspot management, failover, hingga troubleshooting lalu lintas jaringan secara real-time.</p>
@@ -278,7 +516,6 @@
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
-      <!-- Winbox -->
       <div class="glass-card p-5 rounded-xl flex items-start gap-4">
         <div class="w-10 h-10 shrink-0 rounded-lg bg-sky-950/80 border border-sky-400/30 flex items-center justify-center text-sky-300 font-mono text-xs font-bold">WB</div>
         <div>
@@ -287,7 +524,6 @@
         </div>
       </div>
 
-      <!-- GNS3 -->
       <div class="glass-card p-5 rounded-xl flex items-start gap-4">
         <div class="w-10 h-10 shrink-0 rounded-lg bg-indigo-950/80 border border-indigo-400/30 flex items-center justify-center text-indigo-300 font-mono text-xs font-bold">G3</div>
         <div>
@@ -296,7 +532,6 @@
         </div>
       </div>
 
-      <!-- EVE-NG -->
       <div class="glass-card p-5 rounded-xl flex items-start gap-4">
         <div class="w-10 h-10 shrink-0 rounded-lg bg-purple-950/80 border border-purple-400/30 flex items-center justify-center text-purple-300 font-mono text-xs font-bold">EVE</div>
         <div>
@@ -305,7 +540,6 @@
         </div>
       </div>
 
-      <!-- Cisco Packet Tracer -->
       <div class="glass-card p-5 rounded-xl flex items-start gap-4">
         <div class="w-10 h-10 shrink-0 rounded-lg bg-blue-950/80 border border-blue-400/30 flex items-center justify-center text-blue-300 font-mono text-xs font-bold">CPT</div>
         <div>
@@ -314,7 +548,6 @@
         </div>
       </div>
 
-      <!-- Wireshark -->
       <div class="glass-card p-5 rounded-xl flex items-start gap-4">
         <div class="w-10 h-10 shrink-0 rounded-lg bg-sky-950/80 border border-sky-400/30 flex items-center justify-center text-sky-300 font-mono text-xs font-bold">WS</div>
         <div>
@@ -323,7 +556,6 @@
         </div>
       </div>
 
-      <!-- Nmap -->
       <div class="glass-card p-5 rounded-xl flex items-start gap-4">
         <div class="w-10 h-10 shrink-0 rounded-lg bg-purple-950/80 border border-purple-400/30 flex items-center justify-center text-purple-300 font-mono text-xs font-bold">NM</div>
         <div>
@@ -332,7 +564,6 @@
         </div>
       </div>
 
-      <!-- Linux Server -->
       <div class="glass-card p-5 rounded-xl flex items-start gap-4 sm:col-span-2 lg:col-span-3">
         <div class="w-10 h-10 shrink-0 rounded-lg bg-indigo-950/80 border border-indigo-400/30 flex items-center justify-center text-indigo-300 font-mono text-xs font-bold">LNX</div>
         <div>
@@ -351,9 +582,20 @@
     </div>
 
     <div class="grid md:grid-cols-2 gap-8">
+      <!-- Card Lab 1: Satellite / Orbital Mesh Topology -->
       <article class="glass-card rounded-2xl overflow-hidden reveal">
-        <div class="h-44 bg-gradient-to-br from-blue-950 via-indigo-950 to-purple-950 p-6 flex items-end relative">
-          <span class="px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-sky-400/30 text-sky-300">MikroTik • MTCRE • EVE-NG</span>
+        <div class="h-44 bg-gradient-to-br from-blue-950 via-indigo-950 to-purple-950 p-6 flex flex-col justify-between relative overflow-hidden">
+          <svg class="absolute right-4 top-3 w-48 h-32 opacity-60" viewBox="0 0 190 120" fill="none">
+            <!-- Lintasan Orbit & Node Router -->
+            <ellipse cx="95" cy="60" rx="75" ry="32" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5"/>
+            <rect x="14" y="46" width="30" height="22" rx="6" fill="#07070A" stroke="#38BDF8" stroke-width="1.5"/>
+            <rect x="80" y="14" width="30" height="22" rx="6" fill="#07070A" stroke="#A855F7" stroke-width="1.5"/>
+            <rect x="80" y="80" width="30" height="22" rx="6" fill="#07070A" stroke="#818CF8" stroke-width="1.5"/>
+            <rect x="146" y="46" width="30" height="22" rx="6" fill="#07070A" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M44 52 L80 28 M44 62 L80 90 M110 28 L146 52 M110 90 L146 62" stroke="#94A3B8" stroke-width="1.2" class="animate-flow"/>
+          </svg>
+          <span class="font-mono text-[11px] text-sky-300/75">ORBITAL-MESH // OSPF-AREA-0</span>
+          <span class="w-fit px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-sky-400/30 text-sky-300">MikroTik • MTCRE • EVE-NG</span>
         </div>
         <div class="p-6 space-y-3">
           <h3 class="font-serif text-2xl font-semibold text-zinc-100">Dynamic Routing OSPF & Failover Dual-ISP</h3>
@@ -361,9 +603,19 @@
         </div>
       </article>
 
+      <!-- Card Lab 2: Deep Space Telemetry & VLAN Security -->
       <article class="glass-card rounded-2xl overflow-hidden reveal">
-        <div class="h-44 bg-gradient-to-br from-purple-950 via-slate-900 to-blue-950 p-6 flex items-end relative">
-          <span class="px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-purple-400/30 text-purple-200">Cisco • Linux • Security</span>
+        <div class="h-44 bg-gradient-to-br from-purple-950 via-slate-900 to-blue-950 p-6 flex flex-col justify-between relative overflow-hidden">
+          <svg class="absolute right-4 top-3 w-48 h-32 opacity-60" viewBox="0 0 190 120" fill="none">
+            <circle cx="95" cy="26" r="18" stroke="#A855F7" stroke-width="1" class="animate-signal"/>
+            <rect x="70" y="15" width="50" height="22" rx="5" fill="#07070A" stroke="#A855F7" stroke-width="1.5"/>
+            <circle cx="38" cy="88" r="12" fill="#07070A" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="95" cy="88" r="12" fill="#07070A" stroke="#818CF8" stroke-width="1.5"/>
+            <circle cx="152" cy="88" r="12" fill="#07070A" stroke="#A855F7" stroke-width="1.5"/>
+            <path d="M82 37 L43 77 M95 37 L95 76 M108 37 L147 77" stroke="#94A3B8" stroke-width="1.2" class="animate-flow"/>
+          </svg>
+          <span class="font-mono text-[11px] text-purple-300/75">TELEMETRY // VLAN-ACL-TRUNK</span>
+          <span class="w-fit px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-purple-400/30 text-purple-200">Cisco • Linux • Security</span>
         </div>
         <div class="p-6 space-y-3">
           <h3 class="font-serif text-2xl font-semibold text-zinc-100">Segmentasi VLAN & Hardening Keamanan</h3>
@@ -384,7 +636,7 @@
             Terhubung dengan Raihan Ash Sidiq
           </h2>
           <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Berdomisili di <strong class="text-zinc-200">Purworejo, Jawa Tengah</strong>. Siap berdiskusi seputar teknologi jaringan komputer, telekomunikasi, dan pengembangan kompetensi di bidang TJKT.
+            Berdomisili di <strong class="text-zinc-200">Purworejo, Jawa Tengah</strong>. Siap berdiskusi seputar teknologi jaringan komputer, telekomunikasi, maupun pengalaman PKL di bidang TJKT.
           </p>
         </div>
 
@@ -404,20 +656,251 @@
 
   <!-- Footer -->
   <footer class="border-t border-white/5 py-8 text-center text-xs text-zinc-500">
-    <p>© 2026 <span class="text-sky-300/80">Raihan Ash Sidiq</span> • SMKIT Ihsanul Fikri • Purworejo, Jawa Tengah.</p>
+    <p>© 2026 <span class="text-sky-300/80">Raihan Ash Sidiq</span> • SMKIT Ihsanul Fikri × Gamelab Indonesia • Purworejo.</p>
   </footer>
 
   <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+    });
+
+    // 2. Animasi Typewriter
+    const roles = [
+      "Network Engineering Enthusiast",
+      "MikroTik Certified (MTCNA & MTCRE)",
+      "PKL Industri @ Gamelab Indonesia",
+      "Calon Mahasiswa TJKT"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typeEl = document.getElementById('typewriter-text');
+
+    function typeLoop() {
+      const currentText = roles[roleIndex];
+      if (isDeleting) {
+        typeEl.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typeEl.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 35 : 70;
+      if (!isDeleting && charIndex === currentText.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 400;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 3. Scroll Reveal Animation
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry, idx) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('active');
+          setTimeout(() => {
+            entry.target.classList.add('active');
+          }, idx * 80);
         }
       });
     }, { threshold: 0.1 });
     reveals.forEach(el => observer.observe(el));
 
+    // 4. Spotlight & 3D Tilt Effect pada Kartu
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        if (card.classList.contains('tilt-card')) {
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4;
+          const rotateY = ((x - centerX) / centerX) * 4;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (card.classList.contains('tilt-card')) {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        }
+      });
+    });
+
+    // 5. Space & Satellite Network Canvas (Bintang Berkelip + Meteor + Simpul Jaringan)
+    const canvas = document.getElementById('space-network-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let nodes = [];
+    let shootingStars = [];
+    let mouse = { x: null, y: null };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    // Bintang Latar Belakang (Deep Space Stars)
+    class Star {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.4 + 0.2;
+        this.alpha = Math.random();
+        this.twinkleSpeed = (Math.random() * 0.015) + 0.004;
+      }
+      update() {
+        this.alpha += this.twinkleSpeed;
+        if (this.alpha > 1 || this.alpha < 0.15) this.twinkleSpeed *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224, 242, 254, ${this.alpha * 0.7})`;
+        ctx.fill();
+      }
+    }
+
+    // Meteor / Bintang Jatuh Berkala
+    class ShootingStar {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width * 1.2;
+        this.y = Math.random() * canvas.height * 0.4;
+        this.len = Math.random() * 90 + 40;
+        this.speed = Math.random() * 7 + 5;
+        this.opacity = 0;
+        this.active = false;
+        this.wait = Math.random() * 260 + 80;
+      }
+      update() {
+        if (!this.active) {
+          this.wait--;
+          if (this.wait <= 0) {
+            this.active = true;
+            this.opacity = 0.85;
+          }
+          return;
+        }
+        this.x -= this.speed;
+        this.y += this.speed * 0.55;
+        this.opacity -= 0.012;
+        if (this.opacity <= 0 || this.x < -100 || this.y > canvas.height + 100) {
+          this.reset();
+        }
+      }
+      draw() {
+        if (!this.active) return;
+        const grad = ctx.createLinearGradient(this.x, this.y, this.x + this.len, this.y - this.len * 0.55);
+        grad.addColorStop(0, `rgba(56, 189, 248, ${this.opacity})`);
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x + this.len, this.y - this.len * 0.55);
+        ctx.stroke();
+      }
+    }
+
+    // Simpul Satelit & Jaringan (Constellation Network Nodes)
+    class NetworkNode {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
+        this.radius = Math.random() * 1.8 + 1;
+        this.color = Math.random() > 0.5 ? '#38BDF8' : '#A855F7';
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    const starCount = Math.min(95, Math.floor(window.innerWidth / 14));
+    const nodeCount = Math.min(42, Math.floor(window.innerWidth / 32));
+    for (let i = 0; i < starCount; i++) stars.push(new Star());
+    for (let i = 0; i < nodeCount; i++) nodes.push(new NetworkNode());
+    shootingStars.push(new ShootingStar(), new ShootingStar());
+
+    function animateSpaceNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Gambar Bintang & Meteor
+      stars.forEach(s => { s.update(); s.draw(); });
+      shootingStars.forEach(m => { m.update(); m.draw(); });
+
+      // Gambar Konstelasi Jaringan
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].update();
+        nodes[i].draw();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 140)})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const dx = nodes[i].x - mouse.x;
+          const dy = nodes[i].y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 170) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(168, 85, 247, ${0.35 * (1 - dist / 170)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateSpaceNetwork);
+    }
+    animateSpaceNetwork();
+
+    // 6. Salin Nomor Sertifikat
     function copyCert(certNumber, btn) {
       navigator.clipboard.writeText(certNumber);
       const original = btn.innerText;
