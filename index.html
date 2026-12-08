@@ -3,7 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raihan Ash Sidiq — Cosmic Network & Cybersecurity Portfolio</title>
+  <title>Raihan Ash Sidiq — Network & Cybersecurity Portfolio</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="title" content="Raihan Ash Sidiq — Network & Cybersecurity Portfolio" />
+  <meta name="description" content="Portofolio Raihan Ash Sidiq (XII TJKT — SMKIT Ihsanul Fikri). MikroTik Certified (MTCNA & MTCRE), Ethical Hacking Essentials (EHE), dan Peserta PKL Industri bersama Gamelab Indonesia." />
+  <meta name="keywords" content="Raihan Ash Sidiq, TJKT, TKJ, MikroTik, MTCNA, MTCRE, Cisco, Network Engineer, Cybersecurity, SMKIT Ihsanul Fikri, Gamelab Indonesia, Purworejo" />
+  <meta name="author" content="Raihan Ash Sidiq" />
+  <meta name="theme-color" content="#050508" />
+  <link rel="canonical" href="https://royash-pro.github.io/royash/" />
+
+  <!-- Open Graph / WhatsApp / Instagram / LinkedIn Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Raihan Ash Sidiq Portfolio" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://royash-pro.github.io/royash/" />
+  <meta property="og:title" content="Raihan Ash Sidiq — Network & Cybersecurity Portfolio" />
+  <meta property="og:description" content="Siswa XII TJKT SMKIT Ihsanul Fikri • PKL Gamelab Indonesia • Certified MTCNA (2604NA6069) & MTCRE (2605RE2265). Fokus pada Routing, Switching, & Keamanan Jaringan." />
+  <meta property="og:image" content="https://royash-pro.github.io/royash/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Raihan Ash Sidiq — Network & Cybersecurity Portfolio" />
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://royash-pro.github.io/royash/" />
+  <meta name="twitter:title" content="Raihan Ash Sidiq — Network & Cybersecurity Portfolio" />
+  <meta name="twitter:description" content="Siswa XII TJKT SMKIT Ihsanul Fikri • PKL Gamelab Indonesia • Certified MTCNA & MTCRE." />
+  <meta name="twitter:image" content="https://royash-pro.github.io/royash/og-preview.png" />
+
+  <!-- Custom Favicon SVG (Ikon Tab Browser Tema Cyber-Space) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307070A'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338BDF8' stroke-width='2.5' stroke-dasharray='6 4'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23E0F2FE' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -579,7 +610,7 @@
     </div>
   </section>
 
-  <!-- Portofolio Praktikum & Lab (Klik untuk Detail Topologi & Skrip Konfigurasi) -->
+  <!-- Portofolio Praktikum & Lab -->
   <section id="proyek" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
       <div>
@@ -638,7 +669,7 @@
     </div>
   </section>
 
-  <!-- Terminal CLI Interaktif (Mini-Console) -->
+  <!-- Terminal CLI Interaktif -->
   <section id="terminal" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
     <div class="mb-8 reveal">
       <p class="text-xs uppercase tracking-[0.2em] text-sky-400 mb-2">Interactive Network Console</p>
@@ -647,7 +678,6 @@
     </div>
 
     <div class="rounded-2xl border border-sky-400/25 bg-[#080911]/90 backdrop-blur-xl shadow-2xl shadow-indigo-950/40 overflow-hidden reveal">
-      <!-- Top Bar Terminal -->
       <div class="px-4 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
@@ -656,7 +686,6 @@
           <span class="ml-2 font-mono text-xs text-zinc-400">raihan@tjkt-routeros: ~</span>
         </div>
 
-        <!-- Quick Command Buttons -->
         <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
           <button onclick="runQuickCmd('help')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-sky-300 transition">help</button>
           <button onclick="runQuickCmd('whoami')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-300 transition">whoami</button>
@@ -667,7 +696,6 @@
         </div>
       </div>
 
-      <!-- Output Terminal -->
       <div id="cli-output" onclick="document.getElementById('cli-input').focus()" class="p-5 h-72 overflow-y-auto custom-scroll font-mono text-xs sm:text-sm space-y-2.5 cursor-text">
         <div class="text-zinc-400">
           RouterOS / Debian GNU/Linux 12 (tjkt-node) — <span class="text-sky-400">Raihan Ash Sidiq Interactive Shell</span>
@@ -677,7 +705,6 @@
         </div>
       </div>
 
-      <!-- Input Bar -->
       <form id="cli-form" class="px-5 py-3.5 bg-white/[0.02] border-t border-white/10 flex items-center gap-2 font-mono text-xs sm:text-sm">
         <span class="text-emerald-400 shrink-0">raihan@tjkt</span><span class="text-zinc-500">:</span><span class="text-purple-400">~</span><span class="text-sky-400">$</span>
         <input 
@@ -729,7 +756,6 @@
   <!-- MODAL POP-UP DETAIL TOPOLOGI & SKRIP KONFIGURASI LAB -->
   <div id="lab-modal" onclick="closeLabModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6">
     <div onclick="event.stopPropagation()" class="w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll rounded-3xl bg-[#0A0C16] border border-sky-400/30 shadow-2xl shadow-purple-950/50 p-6 sm:p-8 space-y-6">
-      <!-- Header Modal -->
       <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-sky-950/80 border border-sky-400/30 text-sky-300 mb-2"></span>
@@ -738,14 +764,12 @@
         <button onclick="forceCloseModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-zinc-300 text-lg transition" aria-label="Tutup">✕</button>
       </div>
 
-      <!-- Ringkasan & Topologi -->
       <div class="space-y-3">
         <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400">01 // Arsitektur & Tujuan Lab</h4>
         <p id="modal-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
         <div id="modal-diagram" class="rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950/40 to-purple-950/30 border border-white/10 p-4 font-mono text-xs text-sky-200 overflow-x-auto"></div>
       </div>
 
-      <!-- Potongan Skrip Konfigurasi -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-mono uppercase tracking-wider text-purple-400">02 // Snippet Konfigurasi Teknis</h4>
@@ -754,7 +778,6 @@
         <pre class="rounded-2xl bg-[#05060B] border border-white/10 p-4 overflow-x-auto custom-scroll font-mono text-xs text-emerald-300 leading-relaxed"><code id="modal-code"></code></pre>
       </div>
 
-      <!-- Alur Troubleshooting -->
       <div class="space-y-3">
         <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400">03 // Alur Verifikasi & Troubleshooting</h4>
         <ul id="modal-steps" class="space-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-5"></ul>
@@ -763,9 +786,7 @@
   </div>
 
   <script>
-    // ==========================================
     // 1. DATA & LOGIKA MODAL DETAIL LAB
-    // ==========================================
     const labData = {
       ospf: {
         badge: "MikroTik RouterOS • MTCRE • EVE-NG",
@@ -869,9 +890,7 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
       setTimeout(() => btn.innerText = orig, 2000);
     }
 
-    // ==========================================
     // 2. TERMINAL CLI INTERAKTIF
-    // ==========================================
     const cliForm = document.getElementById('cli-form');
     const cliInput = document.getElementById('cli-input');
     const cliOutput = document.getElementById('cli-output');
@@ -952,9 +971,7 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
       executeCommand(cmd);
     }
 
-    // ==========================================
     // 3. SCROLL PROGRESS, TYPEWRITER & REVEAL
-    // ==========================================
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1008,9 +1025,7 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
     }, { threshold: 0.1 });
     reveals.forEach(el => observer.observe(el));
 
-    // ==========================================
     // 4. SPOTLIGHT & 3D TILT EFFECT PADA KARTU
-    // ==========================================
     document.querySelectorAll('.glass-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
@@ -1035,9 +1050,7 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
       });
     });
 
-    // ==========================================
     // 5. SPACE & SATELLITE NETWORK CANVAS
-    // ==========================================
     const canvas = document.getElementById('space-network-canvas');
     const ctx = canvas.getContext('2d');
     let stars = [];
@@ -1191,9 +1204,7 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
     }
     animateSpaceNetwork();
 
-    // ==========================================
     // 6. SALIN NOMOR SERTIFIKAT
-    // ==========================================
     function copyCert(certNumber, btn) {
       navigator.clipboard.writeText(certNumber);
       const original = btn.innerText;
