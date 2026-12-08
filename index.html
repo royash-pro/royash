@@ -82,7 +82,7 @@
       transition: width 0.1s ease-out;
     }
 
-    /* Hiasan 1: Custom Cyber-Orbit Cursor Ring (Desktop) */
+    /* Custom Cyber-Orbit Cursor Ring */
     #cursor-ring {
       position: fixed;
       top: 0;
@@ -98,8 +98,8 @@
       transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
     }
     #cursor-ring.cursor-hover {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-color: rgba(168, 85, 247, 0.85);
       background-color: rgba(56, 189, 248, 0.06);
     }
@@ -107,7 +107,75 @@
       #cursor-ring { display: none; }
     }
 
-    /* Hiasan 2: Aurora Nebula Berpendar Halus */
+    /* Click Ripple / Sonar Pulse */
+    .sonar-ripple {
+      position: fixed;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(0.1);
+      animation: sonarExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sonarExpand {
+      0% {
+        width: 12px;
+        height: 12px;
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+      100% {
+        width: 96px;
+        height: 96px;
+        opacity: 0;
+        border-color: rgba(168, 85, 247, 0.2);
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+
+    /* Subtle Scanline & Vignette */
+    .vignette-overlay {
+      background: radial-gradient(circle at 50% 45%, transparent 55%, rgba(2, 3, 8, 0.78) 100%);
+    }
+    .scanline-overlay {
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(56, 189, 248, 0.015) 4px
+      );
+    }
+
+    /* HUD Corner Brackets pada Kartu Utama */
+    .hud-brackets {
+      position: relative;
+    }
+    .hud-brackets::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      pointer-events: none;
+      border-radius: 14px;
+      background:
+        linear-gradient(to right, rgba(56, 189, 248, 0.5) 12px, transparent 12px) 0 0,
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.5) 12px, transparent 12px) 0 0,
+        linear-gradient(to left, rgba(168, 85, 247, 0.5) 12px, transparent 12px) 100% 0,
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.5) 12px, transparent 12px) 100% 0,
+        linear-gradient(to right, rgba(168, 85, 247, 0.5) 12px, transparent 12px) 0 100%,
+        linear-gradient(to top, rgba(168, 85, 247, 0.5) 12px, transparent 12px) 0 100%,
+        linear-gradient(to left, rgba(56, 189, 248, 0.5) 12px, transparent 12px) 100% 100%,
+        linear-gradient(to top, rgba(56, 189, 248, 0.5) 12px, transparent 12px) 100% 100%;
+      background-repeat: no-repeat;
+      background-size: 14px 1.5px, 1.5px 14px;
+      opacity: 0.65;
+      transition: opacity 0.3s ease;
+    }
+    .hud-brackets:hover::after {
+      opacity: 1;
+    }
+
+    /* Aurora Nebula Berpendar Halus */
     @keyframes nebulaDrift {
       0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.32; }
       50% { transform: translate(35px, -25px) scale(1.08); opacity: 0.45; }
@@ -144,11 +212,16 @@
     .accent-btn {
       background: linear-gradient(135deg, #38BDF8 0%, #6366F1 55%, #9333EA 100%);
       color: #FFFFFF;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: box-shadow 0.3s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .accent-btn:hover {
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.5);
-      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Transisi mulus untuk tombol magnetik */
+    .magnetic-el {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
     }
 
     .glass-card {
@@ -237,7 +310,6 @@
       animation: floatSlow 5.5s ease-in-out infinite;
     }
 
-    /* Soundwave Equalizer Bars untuk Voice Intro */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 14px; }
@@ -277,13 +349,27 @@
   <!-- Garis Progres Scroll -->
   <div id="scroll-progress"></div>
 
-  <!-- Latar Belakang Luar Angkasa + Jaringan Interaktif + Nebula Berpendar -->
+  <!-- HUD Screen Frame Brackets & Koordinat Purworejo -->
+  <div class="fixed inset-0 z-40 pointer-events-none hidden md:block">
+    <div class="absolute top-24 left-5 w-4 h-4 border-t border-l border-sky-400/40"></div>
+    <div class="absolute top-24 right-5 w-4 h-4 border-t border-r border-purple-400/40"></div>
+    <div class="absolute bottom-5 left-5 w-4 h-4 border-b border-l border-purple-400/40 flex items-end">
+      <span class="ml-3 mb-0.5 font-mono text-[10px] tracking-widest text-sky-400/50">LAT -7.7124° // LON 110.0086°</span>
+    </div>
+    <div class="absolute bottom-5 right-5 w-4 h-4 border-b border-r border-sky-400/40 flex items-end justify-end">
+      <span class="mr-3 mb-0.5 font-mono text-[10px] tracking-widest text-purple-300/50">SEC.NODE // TJKT-ID</span>
+    </div>
+  </div>
+
+  <!-- Latar Belakang Luar Angkasa + Jaringan Interaktif + Nebula + Vignette + Scanline -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
     <div class="absolute inset-0 bg-cyber-grid"></div>
     <canvas id="space-network-canvas" class="absolute inset-0 w-full h-full"></canvas>
     <div class="absolute -top-36 -left-32 w-[560px] h-[560px] rounded-full bg-royal/30 blur-[150px] animate-nebula"></div>
     <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-amethyst/30 blur-[160px] animate-nebula-slow"></div>
     <div class="absolute -bottom-40 left-1/4 w-[520px] h-[520px] rounded-full bg-indigo-950/45 blur-[150px] animate-nebula"></div>
+    <div class="absolute inset-0 scanline-overlay"></div>
+    <div class="absolute inset-0 vignette-overlay"></div>
   </div>
 
   <!-- Navbar -->
@@ -371,7 +457,7 @@
         </div>
       </div>
 
-      <!-- Kartu Identitas + Cincin Orbit Satelit -->
+      <!-- Kartu Identitas + Cincin Orbit Satelit + HUD Corner Brackets -->
       <div class="md:col-span-5 flex justify-center reveal active animate-float">
         <div class="relative w-full max-w-sm flex items-center justify-center">
           
@@ -390,7 +476,7 @@
 
           <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-royal via-amethyst to-sky-500/35 blur-2xl opacity-55"></div>
           
-          <div id="identity-card" class="relative w-full rounded-3xl glass-card tilt-card p-7 flex flex-col justify-between border border-sky-400/25 space-y-6 transition-all duration-500">
+          <div id="identity-card" class="relative w-full rounded-3xl glass-card hud-brackets tilt-card p-7 flex flex-col justify-between border border-sky-400/25 space-y-6 transition-all duration-500">
             <div class="flex justify-between items-center border-b border-white/10 pb-4">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -456,7 +542,7 @@
       <h2 data-i18n="exp_title" class="font-serif text-3xl sm:text-4xl font-bold">Ringkasan Proyek & Praktik Nyata</h2>
     </div>
 
-    <div class="glass-card rounded-3xl p-8 sm:p-10 relative overflow-hidden reveal">
+    <div class="glass-card hud-brackets rounded-3xl p-8 sm:p-10 relative overflow-hidden reveal">
       <svg class="hidden sm:block absolute right-6 top-6 w-28 h-28 opacity-25 pointer-events-none" viewBox="0 0 120 120" fill="none">
         <circle cx="60" cy="60" r="18" stroke="#38BDF8" stroke-width="1.2" class="animate-signal"/>
         <circle cx="60" cy="60" r="32" stroke="#A855F7" stroke-width="1" stroke-dasharray="4 4"/>
@@ -794,7 +880,7 @@
 
   <!-- Identitas Detail & Kontak -->
   <section id="identitas" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
-    <div id="kontak" class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden reveal">
+    <div id="kontak" class="glass-card hud-brackets rounded-3xl p-8 sm:p-12 relative overflow-hidden reveal">
       <div class="absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-amethyst/35 blur-3xl pointer-events-none"></div>
       <div class="grid md:grid-cols-12 gap-8 items-center relative z-10">
         <div class="md:col-span-7 space-y-4">
@@ -866,7 +952,7 @@
 
   <script>
     // ==========================================
-    // 0. HIASAN CUSTOM CYBER-ORBIT CURSOR
+    // 0. HIASAN CURSOR, CLICK RIPPLE & MAGNETIC BUTTONS
     // ==========================================
     const cursorRing = document.getElementById('cursor-ring');
     let ringX = window.innerWidth / 2;
@@ -888,7 +974,41 @@
     }
     animateCursorRing();
 
-    document.querySelectorAll('a, button, article, input').forEach(el => {
+    // Click Ripple / Sonar Pulse di mana saja saat klik/ketuk layar
+    window.addEventListener('pointerdown', e => {
+      const ripple = document.createElement('div');
+      ripple.className = 'sonar-ripple';
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 780);
+    });
+
+    // Magnetic Button Pull untuk SEMUA tombol dan tautan aksi
+    const magneticTargets = document.querySelectorAll('button, a.accent-btn, a[href="#terminal"], a[href="#kontak"], a[href*="instagram.com"]');
+    magneticTargets.forEach(el => {
+      el.classList.add('magnetic-el');
+
+      el.addEventListener('mouseenter', () => {
+        cursorRing.classList.add('cursor-hover');
+      });
+
+      el.addEventListener('mousemove', e => {
+        const rect = el.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const deltaX = (e.clientX - centerX) * 0.25;
+        const deltaY = (e.clientY - centerY) * 0.25;
+        el.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+      });
+
+      el.addEventListener('mouseleave', () => {
+        cursorRing.classList.remove('cursor-hover');
+        el.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    document.querySelectorAll('article, input').forEach(el => {
       el.addEventListener('mouseenter', () => cursorRing.classList.add('cursor-hover'));
       el.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-hover'));
     });
@@ -1071,10 +1191,7 @@
     }
 
     function toggleVoiceIntro() {
-      if (!('speechSynthesis' in window)) {
-        alert('Browser Anda belum mendukung fitur pembaca suara otomatis.');
-        return;
-      }
+      if (!('speechSynthesis' in window)) return;
 
       if (isSpeaking) {
         window.speechSynthesis.cancel();
@@ -1110,6 +1227,22 @@
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
+
+    // Smart Auto-Trigger Voice Bio satu kali saat pengunjung melakukan interaksi pertama
+    let hasAutoSpoken = false;
+    function triggerFirstInteractionVoice(e) {
+      if (hasAutoSpoken) return;
+      if (e.target && (e.target.closest('#voice-toggle') || e.target.closest('[onclick="toggleVoiceIntro()"]'))) {
+        hasAutoSpoken = true;
+        return;
+      }
+      hasAutoSpoken = true;
+      toggleVoiceIntro();
+      window.removeEventListener('pointerdown', triggerFirstInteractionVoice);
+      window.removeEventListener('keydown', triggerFirstInteractionVoice);
+    }
+    window.addEventListener('pointerdown', triggerFirstInteractionVoice);
+    window.addEventListener('keydown', triggerFirstInteractionVoice);
 
     // ==========================================
     // 3. DATA & LOGIKA MODAL DETAIL LAB
@@ -1384,7 +1517,7 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
     });
 
     // ==========================================
-    // 7. SPACE & SATELLITE NETWORK CANVAS (+ LIVE DATA PULSE)
+    // 7. SPACE & SATELLITE NETWORK CANVAS (+ COMET TRAIL & DATA PULSE)
     // ==========================================
     const canvas = document.getElementById('space-network-canvas');
     const ctx = canvas.getContext('2d');
@@ -1426,46 +1559,60 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
       }
     }
 
-    class ShootingStar {
+    // Shooting Comet / Meteor Trail dengan kepala komet berpendar
+    class ShootingComet {
       constructor() {
         this.reset();
       }
       reset() {
-        this.x = Math.random() * canvas.width * 1.2;
-        this.y = Math.random() * canvas.height * 0.4;
-        this.len = Math.random() * 90 + 40;
-        this.speed = Math.random() * 7 + 5;
+        this.x = Math.random() * canvas.width * 1.25;
+        this.y = Math.random() * canvas.height * 0.35;
+        this.len = Math.random() * 115 + 55;
+        this.speed = Math.random() * 6.5 + 4.5;
         this.opacity = 0;
         this.active = false;
-        this.wait = Math.random() * 260 + 80;
+        this.wait = Math.random() * 220 + 60;
       }
       update() {
         if (!this.active) {
           this.wait--;
           if (this.wait <= 0) {
             this.active = true;
-            this.opacity = 0.85;
+            this.opacity = 0.9;
           }
           return;
         }
         this.x -= this.speed;
-        this.y += this.speed * 0.55;
-        this.opacity -= 0.012;
-        if (this.opacity <= 0 || this.x < -100 || this.y > canvas.height + 100) {
+        this.y += this.speed * 0.52;
+        this.opacity -= 0.011;
+        if (this.opacity <= 0 || this.x < -120 || this.y > canvas.height + 120) {
           this.reset();
         }
       }
       draw() {
         if (!this.active) return;
-        const grad = ctx.createLinearGradient(this.x, this.y, this.x + this.len, this.y - this.len * 0.55);
-        grad.addColorStop(0, `rgba(56, 189, 248, ${this.opacity})`);
+        const tailX = this.x + this.len;
+        const tailY = this.y - this.len * 0.52;
+        const grad = ctx.createLinearGradient(this.x, this.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(224, 242, 254, ${this.opacity})`);
+        grad.addColorStop(0.35, `rgba(56, 189, 248, ${this.opacity * 0.85})`);
         grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+
         ctx.beginPath();
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 2;
         ctx.moveTo(this.x, this.y);
-        ctx.lineTo(this.x + this.len, this.y - this.len * 0.55);
+        ctx.lineTo(tailX, tailY);
         ctx.stroke();
+
+        // Kepala komet berpendar
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224, 242, 254, ${this.opacity})`;
+        ctx.shadowColor = '#38BDF8';
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.shadowBlur = 0;
       }
     }
 
@@ -1492,7 +1639,6 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
       }
     }
 
-    // Hiasan 3: Paket Cahaya yang Meluncur Antar-Node
     class DataPulse {
       constructor(nodeA, nodeB) {
         this.a = nodeA;
@@ -1521,7 +1667,7 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
     const nodeCount = Math.min(42, Math.floor(window.innerWidth / 32));
     for (let i = 0; i < starCount; i++) stars.push(new Star());
     for (let i = 0; i < nodeCount; i++) nodes.push(new NetworkNode());
-    shootingStars.push(new ShootingStar(), new ShootingStar());
+    shootingStars.push(new ShootingComet(), new ShootingComet(), new ShootingComet());
 
     function animateSpaceNetwork() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1545,7 +1691,6 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
             ctx.lineTo(nodes[j].x, nodes[j].y);
             ctx.stroke();
 
-            // Munculkan paket data cahaya sesekali
             if (dataPulses.length < 14 && Math.random() < 0.0018) {
               dataPulses.push(new DataPulse(nodes[i], nodes[j]));
             }
