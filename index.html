@@ -82,6 +82,43 @@
       transition: width 0.1s ease-out;
     }
 
+    /* Hiasan 1: Custom Cyber-Orbit Cursor Ring (Desktop) */
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25), inset 0 0 8px rgba(168, 85, 247, 0.2);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+    #cursor-ring.cursor-hover {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(168, 85, 247, 0.85);
+      background-color: rgba(56, 189, 248, 0.06);
+    }
+    @media (hover: none) and (pointer: coarse) {
+      #cursor-ring { display: none; }
+    }
+
+    /* Hiasan 2: Aurora Nebula Berpendar Halus */
+    @keyframes nebulaDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.32; }
+      50% { transform: translate(35px, -25px) scale(1.08); opacity: 0.45; }
+    }
+    .animate-nebula {
+      animation: nebulaDrift 14s ease-in-out infinite;
+    }
+    .animate-nebula-slow {
+      animation: nebulaDrift 19s ease-in-out infinite reverse;
+    }
+
     .bg-cyber-grid {
       background-size: 48px 48px;
       background-image: 
@@ -234,16 +271,19 @@
 </head>
 <body class="relative antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
+  <!-- Hiasan Cincin Kursor Kosmik -->
+  <div id="cursor-ring"></div>
+
   <!-- Garis Progres Scroll -->
   <div id="scroll-progress"></div>
 
-  <!-- Latar Belakang Luar Angkasa + Jaringan Interaktif -->
+  <!-- Latar Belakang Luar Angkasa + Jaringan Interaktif + Nebula Berpendar -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
     <div class="absolute inset-0 bg-cyber-grid"></div>
     <canvas id="space-network-canvas" class="absolute inset-0 w-full h-full"></canvas>
-    <div class="absolute -top-36 -left-32 w-[560px] h-[560px] rounded-full bg-royal/30 blur-[150px]"></div>
-    <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-amethyst/30 blur-[160px]"></div>
-    <div class="absolute -bottom-40 left-1/4 w-[520px] h-[520px] rounded-full bg-indigo-950/45 blur-[150px]"></div>
+    <div class="absolute -top-36 -left-32 w-[560px] h-[560px] rounded-full bg-royal/30 blur-[150px] animate-nebula"></div>
+    <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-amethyst/30 blur-[160px] animate-nebula-slow"></div>
+    <div class="absolute -bottom-40 left-1/4 w-[520px] h-[520px] rounded-full bg-indigo-950/45 blur-[150px] animate-nebula"></div>
   </div>
 
   <!-- Navbar -->
@@ -267,7 +307,6 @@
 
       <!-- Kontrol Interaktif: Voice Bio + Bilingual ID/EN + Kontak -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Sakelar Voice Intro Identitas Peserta -->
         <button 
           id="voice-toggle" 
           onclick="toggleVoiceIntro()" 
@@ -282,7 +321,6 @@
           <span id="voice-label">Voice Bio</span>
         </button>
 
-        <!-- Sakelar Bahasa ID / EN -->
         <button 
           id="lang-toggle" 
           onclick="toggleLanguage()" 
@@ -358,7 +396,6 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                 <span data-i18n="card_id_title" class="text-xs uppercase tracking-widest text-sky-300">Identitas Peserta</span>
               </div>
-              <!-- Tombol Speaker Mini Langsung di Kartu Identitas -->
               <button 
                 onclick="toggleVoiceIntro()" 
                 title="Bacakan Identitas Peserta"
@@ -784,9 +821,15 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/5 py-8 text-center text-xs text-zinc-500">
-    <p>© 2026 <span class="text-sky-300/80">Raihan Ash Sidiq</span> • SMKIT Ihsanul Fikri × Gamelab Indonesia • Purworejo.</p>
+  <!-- Footer dengan Hiasan Telemetri Mini -->
+  <footer class="border-t border-white/5 py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <p>© 2026 <span class="text-sky-300/80">Raihan Ash Sidiq</span> • SMKIT Ihsanul Fikri × Gamelab Indonesia • Purworejo.</p>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.02] border border-white/10 font-mono text-[11px] text-zinc-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>SYS.STATUS: ONLINE // ORBIT-01</span>
+      </div>
+    </div>
   </footer>
 
   <!-- MODAL POP-UP DETAIL TOPOLOGI & SKRIP KONFIGURASI LAB -->
@@ -822,6 +865,34 @@
   </div>
 
   <script>
+    // ==========================================
+    // 0. HIASAN CUSTOM CYBER-ORBIT CURSOR
+    // ==========================================
+    const cursorRing = document.getElementById('cursor-ring');
+    let ringX = window.innerWidth / 2;
+    let ringY = window.innerHeight / 2;
+    let targetX = ringX;
+    let targetY = ringY;
+
+    window.addEventListener('mousemove', e => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    function animateCursorRing() {
+      ringX += (targetX - ringX) * 0.18;
+      ringY += (targetY - ringY) * 0.18;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursorRing);
+    }
+    animateCursorRing();
+
+    document.querySelectorAll('a, button, article, input').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-hover'));
+    });
+
     // ==========================================
     // 1. FITUR BILINGUAL (INDONESIA / ENGLISH)
     // ==========================================
@@ -955,7 +1026,6 @@
     };
 
     function toggleLanguage() {
-      // Hentikan suara jika sedang berbicara saat ganti bahasa
       if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
         resetVoiceUI();
@@ -1018,7 +1088,6 @@
       utterance.rate = 0.98;
       utterance.pitch = 1.0;
 
-      // Pilih suara yang paling sesuai dengan bahasa aktif jika tersedia
       const voices = window.speechSynthesis.getVoices();
       const matchedVoice = voices.find(v => v.lang.toLowerCase().includes(currentLang === 'id' ? 'id' : 'en'));
       if (matchedVoice) utterance.voice = matchedVoice;
@@ -1029,7 +1098,7 @@
         document.getElementById('voice-toggle').classList.add('border-sky-400', 'bg-sky-950/50', 'text-sky-200');
         document.getElementById('voice-label').innerText = currentLang === 'id' ? 'Berbicara...' : 'Speaking...';
         document.getElementById('identity-card').classList.add('ring-2', 'ring-sky-400/70', 'shadow-[0_0_35px_rgba(56,189,248,0.3)]');
-        document.getElementById('card-speaker-text').innerText = currentLang === 'id' ? 'Stop' : 'Stop';
+        document.getElementById('card-speaker-text').innerText = 'Stop';
       };
 
       utterance.onend = resetVoiceUI;
@@ -1038,7 +1107,6 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    // Pastikan daftar suara browser termuat awal
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
@@ -1316,13 +1384,14 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
     });
 
     // ==========================================
-    // 7. SPACE & SATELLITE NETWORK CANVAS
+    // 7. SPACE & SATELLITE NETWORK CANVAS (+ LIVE DATA PULSE)
     // ==========================================
     const canvas = document.getElementById('space-network-canvas');
     const ctx = canvas.getContext('2d');
     let stars = [];
     let nodes = [];
     let shootingStars = [];
+    let dataPulses = [];
     let mouse = { x: null, y: null };
 
     function resizeCanvas() {
@@ -1423,6 +1492,31 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
       }
     }
 
+    // Hiasan 3: Paket Cahaya yang Meluncur Antar-Node
+    class DataPulse {
+      constructor(nodeA, nodeB) {
+        this.a = nodeA;
+        this.b = nodeB;
+        this.progress = 0;
+        this.speed = 0.025 + Math.random() * 0.02;
+      }
+      update() {
+        this.progress += this.speed;
+        return this.progress < 1;
+      }
+      draw() {
+        const x = this.a.x + (this.b.x - this.a.x) * this.progress;
+        const y = this.a.y + (this.b.y - this.a.y) * this.progress;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#E0F2FE';
+        ctx.shadowColor = '#38BDF8';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
     const starCount = Math.min(95, Math.floor(window.innerWidth / 14));
     const nodeCount = Math.min(42, Math.floor(window.innerWidth / 32));
     for (let i = 0; i < starCount; i++) stars.push(new Star());
@@ -1450,6 +1544,11 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
             ctx.stroke();
+
+            // Munculkan paket data cahaya sesekali
+            if (dataPulses.length < 14 && Math.random() < 0.0018) {
+              dataPulses.push(new DataPulse(nodes[i], nodes[j]));
+            }
           }
         }
 
@@ -1467,6 +1566,13 @@ ip access-list extended BLOCK_GUEST_TO_SERVER
           }
         }
       }
+
+      dataPulses = dataPulses.filter(p => {
+        const alive = p.update();
+        if (alive) p.draw();
+        return alive;
+      });
+
       requestAnimationFrame(animateSpaceNetwork);
     }
     animateSpaceNetwork();
