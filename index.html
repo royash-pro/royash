@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -89,7 +89,7 @@
     /* Glass Card + Spotlight + 3D Tilt */
     .glass-card {
       position: relative;
-      background: rgba(13, 15, 26, 0.55);
+      background: rgba(13, 15, 26, 0.58);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -177,6 +177,19 @@
       animation: floatSlow 5.5s ease-in-out infinite;
     }
 
+    /* Custom Scrollbar untuk Terminal & Modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+    }
+
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
@@ -197,9 +210,7 @@
   <!-- Latar Belakang Luar Angkasa + Jaringan Interaktif -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
     <div class="absolute inset-0 bg-cyber-grid"></div>
-    <!-- Canvas Bintang, Meteor & Simpul Jaringan -->
     <canvas id="space-network-canvas" class="absolute inset-0 w-full h-full"></canvas>
-    <!-- Pendaran Nebula Kosmik (Biru & Ungu) -->
     <div class="absolute -top-36 -left-32 w-[560px] h-[560px] rounded-full bg-royal/30 blur-[150px]"></div>
     <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-amethyst/30 blur-[160px]"></div>
     <div class="absolute -bottom-40 left-1/4 w-[520px] h-[520px] rounded-full bg-indigo-950/45 blur-[150px]"></div>
@@ -209,7 +220,6 @@
   <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/75 border-b border-sky-400/15">
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
-        <!-- Ikon Orbit Mini di Logo -->
         <span class="relative flex h-3 w-3 items-center justify-center">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-60"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-gradient-to-tr from-sky-400 to-purple-500"></span>
@@ -220,8 +230,9 @@
       <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-300">
         <a href="#pengalaman" class="hover:text-sky-300 transition">Pengalaman PKL</a>
         <a href="#keahlian" class="hover:text-sky-300 transition">Sertifikasi</a>
-        <a href="#tools" class="hover:text-sky-300 transition">Tools & Lab</a>
+        <a href="#tools" class="hover:text-sky-300 transition">Tools</a>
         <a href="#proyek" class="hover:text-sky-300 transition">Studi Kasus</a>
+        <a href="#terminal" class="hover:text-sky-300 transition font-mono text-xs text-sky-300">&gt;_ CLI</a>
       </nav>
 
       <a href="#kontak" class="px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-sky-400/40 text-sky-200 hover:bg-sky-400/10 transition">
@@ -257,8 +268,8 @@
           <a href="https://wa.me/6282265493361" target="_blank" class="accent-btn px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide">
             WhatsApp Saya
           </a>
-          <a href="#pengalaman" class="px-7 py-3.5 rounded-full text-sm font-medium border border-indigo-400/30 bg-indigo-950/30 text-indigo-100 hover:border-sky-400/50 transition">
-            Pengalaman PKL
+          <a href="#terminal" class="px-7 py-3.5 rounded-full text-sm font-mono border border-sky-400/35 bg-sky-950/30 text-sky-200 hover:border-purple-400/60 transition">
+            &gt;_ Buka Console CLI
           </a>
         </div>
       </div>
@@ -267,26 +278,21 @@
       <div class="md:col-span-5 flex justify-center reveal active animate-float">
         <div class="relative w-full max-w-sm flex items-center justify-center">
           
-          <!-- Hiasan Luar Angkasa: Cincin Orbit Berputar & Satelit di Belakang Kartu -->
           <div class="absolute w-[370px] h-[370px] sm:w-[410px] sm:h-[410px] rounded-full border border-dashed border-sky-400/20 animate-orbit pointer-events-none">
-            <!-- Ikon Satelit Mini yang Mengorbit -->
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-obsidian p-1.5 rounded-full border border-sky-400/50 shadow-[0_0_12px_rgba(56,189,248,0.6)]">
               <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M13 7L9 3 5 7l4 4m4-4l4 4-4 4m0-8l3-3m-7 7l-3 3m11 4a7 7 0 0 1-7 7"/>
               </svg>
             </div>
-            <!-- Planet / Node Ungu di Sisi Sebaliknya -->
             <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-purple-500 to-sky-300 shadow-[0_0_12px_rgba(168,85,247,0.8)]"></div>
           </div>
 
-          <!-- Cincin Orbit Kedua (Berlawanan Arah) -->
           <div class="absolute w-[310px] h-[310px] sm:w-[340px] sm:h-[340px] rounded-full border border-purple-400/15 animate-orbit-reverse pointer-events-none">
             <div class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38BDF8]"></div>
           </div>
 
           <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-royal via-amethyst to-sky-500/35 blur-2xl opacity-55"></div>
           
-          <!-- Kartu Utama -->
           <div class="relative w-full rounded-3xl glass-card tilt-card p-7 flex flex-col justify-between border border-sky-400/25 space-y-6">
             <div class="flex justify-between items-center border-b border-white/10 pb-4">
               <div class="flex items-center gap-2">
@@ -347,7 +353,6 @@
     </div>
 
     <div class="glass-card rounded-3xl p-8 sm:p-10 relative overflow-hidden reveal">
-      <!-- Hiasan Satelit & Gelombang Sinyal di Pojok Kanan Atas -->
       <svg class="hidden sm:block absolute right-6 top-6 w-28 h-28 opacity-25 pointer-events-none" viewBox="0 0 120 120" fill="none">
         <circle cx="60" cy="60" r="18" stroke="#38BDF8" stroke-width="1.2" class="animate-signal"/>
         <circle cx="60" cy="60" r="32" stroke="#A855F7" stroke-width="1" stroke-dasharray="4 4"/>
@@ -574,19 +579,21 @@
     </div>
   </section>
 
-  <!-- Portofolio Praktikum & Lab -->
+  <!-- Portofolio Praktikum & Lab (Klik untuk Detail Topologi & Skrip Konfigurasi) -->
   <section id="proyek" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
-    <div class="mb-12 reveal">
-      <p class="text-xs uppercase tracking-[0.2em] text-sky-400 mb-2">Implementasi Teknis</p>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold">Studi Kasus & Lab Jaringan</h2>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-sky-400 mb-2">Implementasi Teknis</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold">Studi Kasus & Lab Jaringan</h2>
+      </div>
+      <p class="text-xs text-zinc-400">Klik kartu studi kasus untuk melihat skrip konfigurasi & alur troubleshooting</p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-8">
-      <!-- Card Lab 1: Satellite / Orbital Mesh Topology -->
-      <article class="glass-card rounded-2xl overflow-hidden reveal">
-        <div class="h-44 bg-gradient-to-br from-blue-950 via-indigo-950 to-purple-950 p-6 flex flex-col justify-between relative overflow-hidden">
-          <svg class="absolute right-4 top-3 w-48 h-32 opacity-60" viewBox="0 0 190 120" fill="none">
-            <!-- Lintasan Orbit & Node Router -->
+      <!-- Card Lab 1 -->
+      <article onclick="openLabModal('ospf')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group reveal">
+        <div class="h-48 bg-gradient-to-br from-blue-950 via-indigo-950 to-purple-950 p-6 flex flex-col justify-between relative overflow-hidden">
+          <svg class="absolute right-4 top-3 w-52 h-36 opacity-70 group-hover:scale-105 transition duration-500" viewBox="0 0 190 120" fill="none">
             <ellipse cx="95" cy="60" rx="75" ry="32" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5"/>
             <rect x="14" y="46" width="30" height="22" rx="6" fill="#07070A" stroke="#38BDF8" stroke-width="1.5"/>
             <rect x="80" y="14" width="30" height="22" rx="6" fill="#07070A" stroke="#A855F7" stroke-width="1.5"/>
@@ -595,18 +602,21 @@
             <path d="M44 52 L80 28 M44 62 L80 90 M110 28 L146 52 M110 90 L146 62" stroke="#94A3B8" stroke-width="1.2" class="animate-flow"/>
           </svg>
           <span class="font-mono text-[11px] text-sky-300/75">ORBITAL-MESH // OSPF-AREA-0</span>
-          <span class="w-fit px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-sky-400/30 text-sky-300">MikroTik • MTCRE • EVE-NG</span>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-sky-400/30 text-sky-300">MikroTik • MTCRE • EVE-NG</span>
+            <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-sky-500/20 border border-sky-400/40 text-sky-200 group-hover:bg-sky-500/30 transition">Lihat Konfigurasi ↗</span>
+          </div>
         </div>
         <div class="p-6 space-y-3">
-          <h3 class="font-serif text-2xl font-semibold text-zinc-100">Dynamic Routing OSPF & Failover Dual-ISP</h3>
+          <h3 class="font-serif text-2xl font-semibold text-zinc-100 group-hover:text-sky-300 transition">Dynamic Routing OSPF & Failover Dual-ISP</h3>
           <p class="text-sm text-zinc-400 leading-relaxed">Perancangan topologi multi-router dengan protokol OSPF dan mekanisme failover otomatis untuk menjaga ketersediaan koneksi jaringan.</p>
         </div>
       </article>
 
-      <!-- Card Lab 2: Deep Space Telemetry & VLAN Security -->
-      <article class="glass-card rounded-2xl overflow-hidden reveal">
-        <div class="h-44 bg-gradient-to-br from-purple-950 via-slate-900 to-blue-950 p-6 flex flex-col justify-between relative overflow-hidden">
-          <svg class="absolute right-4 top-3 w-48 h-32 opacity-60" viewBox="0 0 190 120" fill="none">
+      <!-- Card Lab 2 -->
+      <article onclick="openLabModal('vlan')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group reveal">
+        <div class="h-48 bg-gradient-to-br from-purple-950 via-slate-900 to-blue-950 p-6 flex flex-col justify-between relative overflow-hidden">
+          <svg class="absolute right-4 top-3 w-52 h-36 opacity-70 group-hover:scale-105 transition duration-500" viewBox="0 0 190 120" fill="none">
             <circle cx="95" cy="26" r="18" stroke="#A855F7" stroke-width="1" class="animate-signal"/>
             <rect x="70" y="15" width="50" height="22" rx="5" fill="#07070A" stroke="#A855F7" stroke-width="1.5"/>
             <circle cx="38" cy="88" r="12" fill="#07070A" stroke="#38BDF8" stroke-width="1.5"/>
@@ -615,13 +625,70 @@
             <path d="M82 37 L43 77 M95 37 L95 76 M108 37 L147 77" stroke="#94A3B8" stroke-width="1.2" class="animate-flow"/>
           </svg>
           <span class="font-mono text-[11px] text-purple-300/75">TELEMETRY // VLAN-ACL-TRUNK</span>
-          <span class="w-fit px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-purple-400/30 text-purple-200">Cisco • Linux • Security</span>
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs bg-obsidian/80 border border-purple-400/30 text-purple-200">Cisco • Linux • Security</span>
+            <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-purple-500/20 border border-purple-400/40 text-purple-200 group-hover:bg-purple-500/30 transition">Lihat Konfigurasi ↗</span>
+          </div>
         </div>
         <div class="p-6 space-y-3">
-          <h3 class="font-serif text-2xl font-semibold text-zinc-100">Segmentasi VLAN & Hardening Keamanan</h3>
+          <h3 class="font-serif text-2xl font-semibold text-zinc-100 group-hover:text-purple-300 transition">Segmentasi VLAN & Hardening Keamanan</h3>
           <p class="text-sm text-zinc-400 leading-relaxed">Isolasi lalu lintas antar-divisi menggunakan VLAN, Access Control List (ACL), dan pengamanan port switch Cisco.</p>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- Terminal CLI Interaktif (Mini-Console) -->
+  <section id="terminal" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+    <div class="mb-8 reveal">
+      <p class="text-xs uppercase tracking-[0.2em] text-sky-400 mb-2">Interactive Network Console</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold">Terminal CLI Portfolio</h2>
+      <p class="text-sm text-zinc-400 mt-2">Ketik perintah di bawah (contoh: <code class="text-sky-300 font-mono">help</code>, <code class="text-sky-300 font-mono">whoami</code>, <code class="text-sky-300 font-mono">certs</code>, <code class="text-sky-300 font-mono">skills</code>, <code class="text-sky-300 font-mono">ping gamelab.id</code>) atau klik tombol perintah cepat.</p>
+    </div>
+
+    <div class="rounded-2xl border border-sky-400/25 bg-[#080911]/90 backdrop-blur-xl shadow-2xl shadow-indigo-950/40 overflow-hidden reveal">
+      <!-- Top Bar Terminal -->
+      <div class="px-4 py-3 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+          <span class="ml-2 font-mono text-xs text-zinc-400">raihan@tjkt-routeros: ~</span>
+        </div>
+
+        <!-- Quick Command Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+          <button onclick="runQuickCmd('help')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-sky-300 transition">help</button>
+          <button onclick="runQuickCmd('whoami')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-300 transition">whoami</button>
+          <button onclick="runQuickCmd('certs')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-300 transition">certs</button>
+          <button onclick="runQuickCmd('skills')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-300 transition">skills</button>
+          <button onclick="runQuickCmd('ping gamelab.id')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/40 text-purple-300 transition">ping gamelab.id</button>
+          <button onclick="runQuickCmd('clear')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-400/40 text-zinc-400 transition">clear</button>
+        </div>
+      </div>
+
+      <!-- Output Terminal -->
+      <div id="cli-output" onclick="document.getElementById('cli-input').focus()" class="p-5 h-72 overflow-y-auto custom-scroll font-mono text-xs sm:text-sm space-y-2.5 cursor-text">
+        <div class="text-zinc-400">
+          RouterOS / Debian GNU/Linux 12 (tjkt-node) — <span class="text-sky-400">Raihan Ash Sidiq Interactive Shell</span>
+        </div>
+        <div class="text-zinc-500">
+          Ketik <span class="text-sky-300">'help'</span> untuk melihat daftar perintah yang tersedia.
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <form id="cli-form" class="px-5 py-3.5 bg-white/[0.02] border-t border-white/10 flex items-center gap-2 font-mono text-xs sm:text-sm">
+        <span class="text-emerald-400 shrink-0">raihan@tjkt</span><span class="text-zinc-500">:</span><span class="text-purple-400">~</span><span class="text-sky-400">$</span>
+        <input 
+          id="cli-input" 
+          type="text" 
+          autocomplete="off" 
+          spellcheck="false" 
+          placeholder="ketik perintah lalu tekan Enter..." 
+          class="w-full bg-transparent text-zinc-100 placeholder-zinc-600 focus:outline-none"
+        />
+      </form>
     </div>
   </section>
 
@@ -659,8 +726,235 @@
     <p>© 2026 <span class="text-sky-300/80">Raihan Ash Sidiq</span> • SMKIT Ihsanul Fikri × Gamelab Indonesia • Purworejo.</p>
   </footer>
 
+  <!-- MODAL POP-UP DETAIL TOPOLOGI & SKRIP KONFIGURASI LAB -->
+  <div id="lab-modal" onclick="closeLabModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6">
+    <div onclick="event.stopPropagation()" class="w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll rounded-3xl bg-[#0A0C16] border border-sky-400/30 shadow-2xl shadow-purple-950/50 p-6 sm:p-8 space-y-6">
+      <!-- Header Modal -->
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-sky-950/80 border border-sky-400/30 text-sky-300 mb-2"></span>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-zinc-100"></h3>
+        </div>
+        <button onclick="forceCloseModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-zinc-300 text-lg transition" aria-label="Tutup">✕</button>
+      </div>
+
+      <!-- Ringkasan & Topologi -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400">01 // Arsitektur & Tujuan Lab</h4>
+        <p id="modal-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
+        <div id="modal-diagram" class="rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950/40 to-purple-950/30 border border-white/10 p-4 font-mono text-xs text-sky-200 overflow-x-auto"></div>
+      </div>
+
+      <!-- Potongan Skrip Konfigurasi -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-purple-400">02 // Snippet Konfigurasi Teknis</h4>
+          <button onclick="copyModalScript(this)" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 text-xs font-mono text-sky-300 transition">Salin Skrip 📋</button>
+        </div>
+        <pre class="rounded-2xl bg-[#05060B] border border-white/10 p-4 overflow-x-auto custom-scroll font-mono text-xs text-emerald-300 leading-relaxed"><code id="modal-code"></code></pre>
+      </div>
+
+      <!-- Alur Troubleshooting -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400">03 // Alur Verifikasi & Troubleshooting</h4>
+        <ul id="modal-steps" class="space-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-5"></ul>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // 1. Scroll Progress Bar
+    // ==========================================
+    // 1. DATA & LOGIKA MODAL DETAIL LAB
+    // ==========================================
+    const labData = {
+      ospf: {
+        badge: "MikroTik RouterOS • MTCRE • EVE-NG",
+        title: "Dynamic Routing OSPF & Failover Dual-ISP",
+        desc: "Implementasi jaringan multi-router dengan protokol dynamic routing OSPF (Area 0 Backbone) yang dipadukan dengan mekanisme failover otomatis menggunakan Check-Gateway & Netwatch untuk menjamin ketersediaan koneksi tanpa downtime.",
+        diagram: `[ISP-1 Utama] ──(ether1)──┐\n                          ├── [R1-Core Gateway] ══(OSPF Area 0)══ [R2-Distribusi] ── [Client LAN]\n[ISP-2 Backup] ─(ether2)──┘           │                                    │\n                                       └──────────(Backup Link)─────────────┘`,
+        code: `# 1. Konfigurasi Instance & Area OSPF (RouterOS v7)
+/routing ospf instance add name=ospf-core router-id=10.255.255.1
+/routing ospf area add name=backbone area-id=0.0.0.0 instance=ospf-core
+
+# 2. Interface Template Point-to-Point Antar Router
+/routing ospf interface-template add area=backbone interfaces=ether3,ether4 type=ptp cost=10
+
+# 3. Failover Dual-ISP dengan Recursive Routing & Distance
+/ip route add dst-address=8.8.8.8/32 gateway=192.168.1.1 scope=10
+/ip route add dst-address=0.0.0.0/0 gateway=8.8.8.8 check-gateway=ping distance=1 target-scope=11
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.2.1 distance=2 comment="Backup ISP-2"`,
+        steps: [
+          "Memeriksa pembentukan adjacency neighbor OSPF hingga status mencapai 'Full' menggunakan perintah /routing ospf neighbor print.",
+          "Menguji simulasi pemutusan link utama ISP-1 di EVE-NG dan memastikan tabel routing berpindah otomatis ke ISP-2 dalam hitungan detik.",
+          "Melakukan traceroute dari sisi klien untuk memverifikasi jalur terpendek (Shortest Path First) saat semua link kembali normal."
+        ]
+      },
+      vlan: {
+        badge: "Cisco IOS • Linux Server • Network Security",
+        title: "Segmentasi VLAN & Hardening Keamanan Switch",
+        desc: "Isolasi trafik jaringan antar-divisi (Manajemen, Teknis, dan Tamu) menggunakan IEEE 802.1Q VLAN Trunking, pembatasan akses antar-segmen melalui Extended Access Control List (ACL), serta pengamanan port fisik switch.",
+        diagram: `[Core Router / Firewall] ══(802.1Q Trunk)══ [Cisco Catalyst Switch]\n                                                ├── Fa0/1-8  : VLAN 10 (Admin & Server)\n                                                ├── Fa0/9-16 : VLAN 20 (Staff TJKT)\n                                                └── Fa0/17-24: VLAN 30 (Guest - Isolated)`,
+        code: `! 1. Pembuatan VLAN & Konfigurasi Trunk Port
+vlan 10
+ name ADMIN_SERVER
+vlan 20
+ name STAFF_TJKT
+vlan 30
+ name GUEST_WIFI
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+
+! 2. Port Security & BPDU Guard pada Access Port
+interface range FastEthernet0/1 - 8
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+
+! 3. Extended ACL Isolasi VLAN Guest ke Server
+ip access-list extended BLOCK_GUEST_TO_SERVER
+ deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip any any`,
+        steps: [
+          "Memverifikasi status trunking dan daftar VLAN aktif menggunakan perintah 'show interfaces trunk' dan 'show vlan brief'.",
+          "Melakukan uji penetrasi dasar (Nmap & ping test) dari VLAN 30 menuju segmen server VLAN 10 untuk memastikan ACL memblokir akses ilegal.",
+          "Menguji fitur Port-Security dengan menghubungkan MAC address tidak terdaftar dan memantau log 'Security Violation' pada switch."
+        ]
+      }
+    };
+
+    function openLabModal(key) {
+      const data = labData[key];
+      if (!data) return;
+      document.getElementById('modal-badge').innerText = data.badge;
+      document.getElementById('modal-title').innerText = data.title;
+      document.getElementById('modal-desc').innerText = data.desc;
+      document.getElementById('modal-diagram').innerText = data.diagram;
+      document.getElementById('modal-code').innerText = data.code;
+
+      const stepsEl = document.getElementById('modal-steps');
+      stepsEl.innerHTML = data.steps.map(s => `<li>${s}</li>`).join('');
+
+      const modal = document.getElementById('lab-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceCloseModal() {
+      const modal = document.getElementById('lab-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeLabModal(e) {
+      if (e.target.id === 'lab-modal') forceCloseModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') forceCloseModal();
+    });
+
+    function copyModalScript(btn) {
+      const code = document.getElementById('modal-code').innerText;
+      navigator.clipboard.writeText(code);
+      const orig = btn.innerText;
+      btn.innerText = 'Tersalin ✓';
+      setTimeout(() => btn.innerText = orig, 2000);
+    }
+
+    // ==========================================
+    // 2. TERMINAL CLI INTERAKTIF
+    // ==========================================
+    const cliForm = document.getElementById('cli-form');
+    const cliInput = document.getElementById('cli-input');
+    const cliOutput = document.getElementById('cli-output');
+
+    const commands = {
+      help: () => `Daftar perintah tersedia:<br>
+        <span class="text-sky-300">whoami</span>          - Profil singkat & tujuan akademik<br>
+        <span class="text-sky-300">certs</span>           - Daftar sertifikasi resmi (MTCNA, MTCRE, EHE)<br>
+        <span class="text-sky-300">skills</span>          - Keahlian teknis & perangkat lab yang dikuasai<br>
+        <span class="text-sky-300">pkl</span>             - Informasi praktik kerja lapangan industri<br>
+        <span class="text-sky-300">ping gamelab.id</span> - Uji latensi koneksi ke server mitra PKL<br>
+        <span class="text-sky-300">contact</span>         - Tampilkan kontak WhatsApp & Instagram<br>
+        <span class="text-sky-300">clear</span>           - Bersihkan layar terminal`,
+      whoami: () => `<span class="text-emerald-300">Nama</span>    : Raihan Ash Sidiq<br>
+        <span class="text-emerald-300">Sekolah</span> : Siswa Kelas XII — SMKIT Ihsanul Fikri<br>
+        <span class="text-emerald-300">Domisili</span>: Purworejo, Jawa Tengah<br>
+        <span class="text-emerald-300">Target</span>  : Program Studi Teknik Jaringan Komputer dan Telekomunikasi (TJKT)`,
+      certs: () => `[✓] <span class="text-sky-300">MTCNA</span> — MikroTik Certified Network Associate (ID: <span class="text-amber-300">2604NA6069</span> | Valid: 2026-2029)<br>
+        [✓] <span class="text-purple-300">MTCRE</span> — MikroTik Certified Routing Engineer (ID: <span class="text-amber-300">2605RE2265</span> | Valid: 2026-2029)<br>
+        [✓] <span class="text-indigo-300">EHE</span>   — Ethical Hacking Essentials (Network Security)`,
+      skills: () => `<span class="text-sky-300">Core</span>  : MikroTik RouterOS, Cisco IOS, Dynamic Routing (OSPF), VLAN, Firewall, Network Security<br>
+        <span class="text-purple-300">Tools</span> : Winbox, GNS3, EVE-NG, Cisco Packet Tracer, Wireshark, Nmap, Linux Server (Ubuntu/Debian)`,
+      pkl: () => `<span class="text-purple-300">Status</span>: Aktif menjalani Praktik Kerja Lapangan (PKL) Kelas XII TJKT<br>
+        <span class="text-sky-300">Mitra</span> : Gamelab Indonesia — Implementasi infrastruktur jaringan, workflow industri & administrasi server.`,
+      contact: () => `WhatsApp  : <a href="https://wa.me/6282265493361" target="_blank" class="text-sky-300 underline">0822-6549-3361</a><br>
+        Instagram : <a href="https://instagram.com/asheedieq_" target="_blank" class="text-purple-300 underline">@asheedieq_</a>`
+    };
+
+    function appendCliLine(htmlContent) {
+      const div = document.createElement('div');
+      div.className = 'leading-relaxed text-zinc-300';
+      div.innerHTML = htmlContent;
+      cliOutput.appendChild(div);
+      cliOutput.scrollTop = cliOutput.scrollHeight;
+    }
+
+    function executeCommand(rawCmd) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+      const lower = cmd.toLowerCase();
+
+      appendCliLine(`<span class="text-emerald-400">raihan@tjkt</span>:<span class="text-purple-400">~</span><span class="text-sky-400">$</span> <span class="text-zinc-100">${cmd}</span>`);
+
+      if (lower === 'clear') {
+        cliOutput.innerHTML = '';
+        return;
+      }
+
+      if (lower.startsWith('ping')) {
+        const target = cmd.split(' ')[1] || 'gamelab.id';
+        appendCliLine(`<span class="text-zinc-400">PING ${target} (103.147.154.22): 56 data bytes</span>`);
+        const latencies = ['12.4 ms', '11.8 ms', '13.1 ms', '11.9 ms'];
+        latencies.forEach((ms, i) => {
+          setTimeout(() => {
+            appendCliLine(`64 bytes from ${target}: icmp_seq=${i + 1} ttl=57 time=<span class="text-emerald-400">${ms}</span>`);
+            if (i === latencies.length - 1) {
+              appendCliLine(`<span class="text-sky-300">--- ${target} ping statistics --- 4 packets transmitted, 4 received, 0% packet loss</span>`);
+            }
+          }, (i + 1) * 320);
+        });
+        return;
+      }
+
+      if (commands[lower]) {
+        appendCliLine(commands[lower]());
+      } else {
+        appendCliLine(`<span class="text-rose-400">bash: ${cmd}: command not found.</span> Ketik <span class="text-sky-300">'help'</span> untuk daftar perintah.`);
+      }
+    }
+
+    cliForm.addEventListener('submit', e => {
+      e.preventDefault();
+      executeCommand(cliInput.value);
+      cliInput.value = '';
+    });
+
+    function runQuickCmd(cmd) {
+      executeCommand(cmd);
+    }
+
+    // ==========================================
+    // 3. SCROLL PROGRESS, TYPEWRITER & REVEAL
+    // ==========================================
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -668,7 +962,6 @@
       document.getElementById('scroll-progress').style.width = scrollPercent + '%';
     });
 
-    // 2. Animasi Typewriter
     const roles = [
       "Network Engineering Enthusiast",
       "MikroTik Certified (MTCNA & MTCRE)",
@@ -703,7 +996,6 @@
     }
     typeLoop();
 
-    // 3. Scroll Reveal Animation
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, idx) => {
@@ -716,7 +1008,9 @@
     }, { threshold: 0.1 });
     reveals.forEach(el => observer.observe(el));
 
-    // 4. Spotlight & 3D Tilt Effect pada Kartu
+    // ==========================================
+    // 4. SPOTLIGHT & 3D TILT EFFECT PADA KARTU
+    // ==========================================
     document.querySelectorAll('.glass-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
@@ -741,7 +1035,9 @@
       });
     });
 
-    // 5. Space & Satellite Network Canvas (Bintang Berkelip + Meteor + Simpul Jaringan)
+    // ==========================================
+    // 5. SPACE & SATELLITE NETWORK CANVAS
+    // ==========================================
     const canvas = document.getElementById('space-network-canvas');
     const ctx = canvas.getContext('2d');
     let stars = [];
@@ -761,7 +1057,6 @@
       mouse.y = e.clientY;
     });
 
-    // Bintang Latar Belakang (Deep Space Stars)
     class Star {
       constructor() {
         this.x = Math.random() * canvas.width;
@@ -782,7 +1077,6 @@
       }
     }
 
-    // Meteor / Bintang Jatuh Berkala
     class ShootingStar {
       constructor() {
         this.reset();
@@ -826,7 +1120,6 @@
       }
     }
 
-    // Simpul Satelit & Jaringan (Constellation Network Nodes)
     class NetworkNode {
       constructor() {
         this.x = Math.random() * canvas.width;
@@ -859,11 +1152,9 @@
     function animateSpaceNetwork() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Gambar Bintang & Meteor
       stars.forEach(s => { s.update(); s.draw(); });
       shootingStars.forEach(m => { m.update(); m.draw(); });
 
-      // Gambar Konstelasi Jaringan
       for (let i = 0; i < nodes.length; i++) {
         nodes[i].update();
         nodes[i].draw();
@@ -900,7 +1191,9 @@
     }
     animateSpaceNetwork();
 
-    // 6. Salin Nomor Sertifikat
+    // ==========================================
+    // 6. SALIN NOMOR SERTIFIKAT
+    // ==========================================
     function copyCert(certNumber, btn) {
       navigator.clipboard.writeText(certNumber);
       const original = btn.innerText;
