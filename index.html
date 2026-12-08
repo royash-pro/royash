@@ -200,14 +200,14 @@
       animation: floatSlow 5.5s ease-in-out infinite;
     }
 
-    /* Soundwave Equalizer Bars untuk Space Audio */
+    /* Soundwave Equalizer Bars untuk Voice Intro */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 14px; }
     }
-    .eq-active .bar-1 { animation: eqBar 0.9s ease-in-out infinite; }
-    .eq-active .bar-2 { animation: eqBar 0.65s ease-in-out infinite 0.2s; }
-    .eq-active .bar-3 { animation: eqBar 1.1s ease-in-out infinite 0.1s; }
+    .eq-active .bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-active .bar-2 { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+    .eq-active .bar-3 { animation: eqBar 0.85s ease-in-out infinite 0.05s; }
 
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
@@ -265,13 +265,13 @@
         <a href="#terminal" class="hover:text-sky-300 transition font-mono text-xs text-sky-300">&gt;_ CLI</a>
       </nav>
 
-      <!-- Kontrol Interaktif: Bilingual ID/EN + Space Ambient Audio + Kontak -->
+      <!-- Kontrol Interaktif: Voice Bio + Bilingual ID/EN + Kontak -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Sakelar Space Ambient Audio -->
+        <!-- Sakelar Voice Intro Identitas Peserta -->
         <button 
-          id="audio-toggle" 
-          onclick="toggleSpaceAudio()" 
-          title="Putar / Hentikan Space Ambient Audio"
+          id="voice-toggle" 
+          onclick="toggleVoiceIntro()" 
+          title="Dengarkan Identitas Peserta (Voice Bio)"
           class="px-3 py-2 rounded-full text-xs font-mono border border-purple-400/35 bg-purple-950/30 hover:bg-purple-900/40 text-purple-200 flex items-center gap-2 transition"
         >
           <span id="eq-bars" class="flex items-end gap-[2px] h-3.5">
@@ -279,7 +279,7 @@
             <span class="bar-2 w-[2px] h-1 bg-purple-400 rounded-full"></span>
             <span class="bar-3 w-[2px] h-1 bg-sky-400 rounded-full"></span>
           </span>
-          <span id="audio-label" class="hidden sm:inline">Space Audio</span>
+          <span id="voice-label">Voice Bio</span>
         </button>
 
         <!-- Sakelar Bahasa ID / EN -->
@@ -352,13 +352,21 @@
 
           <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-royal via-amethyst to-sky-500/35 blur-2xl opacity-55"></div>
           
-          <div class="relative w-full rounded-3xl glass-card tilt-card p-7 flex flex-col justify-between border border-sky-400/25 space-y-6">
+          <div id="identity-card" class="relative w-full rounded-3xl glass-card tilt-card p-7 flex flex-col justify-between border border-sky-400/25 space-y-6 transition-all duration-500">
             <div class="flex justify-between items-center border-b border-white/10 pb-4">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                 <span data-i18n="card_id_title" class="text-xs uppercase tracking-widest text-sky-300">Identitas Peserta</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-blue-950/80 border border-blue-400/30 text-blue-200">XII TJKT</span>
+              <!-- Tombol Speaker Mini Langsung di Kartu Identitas -->
+              <button 
+                onclick="toggleVoiceIntro()" 
+                title="Bacakan Identitas Peserta"
+                class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/35 text-sky-200 flex items-center gap-1 transition"
+              >
+                <span id="card-speaker-icon">🔊</span>
+                <span id="card-speaker-text">Bacakan</span>
+              </button>
             </div>
             
             <div class="space-y-3 text-sm">
@@ -947,9 +955,16 @@
     };
 
     function toggleLanguage() {
+      // Hentikan suara jika sedang berbicara saat ganti bahasa
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        resetVoiceUI();
+      }
+
       currentLang = currentLang === 'id' ? 'en' : 'id';
       document.documentElement.lang = currentLang;
       document.getElementById('lang-label').innerText = currentLang.toUpperCase();
+      document.getElementById('card-speaker-text').innerText = currentLang === 'id' ? 'Bacakan' : 'Speak';
 
       const dict = translations[currentLang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -961,74 +976,71 @@
     }
 
     // ==========================================
-    // 2. SPACE AMBIENT AUDIO SYNTHESIZER (WEB AUDIO API)
+    // 2. VOICE BIO / PEMBACA IDENTITAS PESERTA
     // ==========================================
-    let audioCtx = null;
-    let masterGain = null;
-    let isAudioPlaying = false;
+    let isSpeaking = false;
 
-    function toggleSpaceAudio() {
-      const btn = document.getElementById('audio-toggle');
+    const voiceScripts = {
+      id: "Halo, selamat datang. Berikut adalah identitas peserta. Nama lengkap: Raihan Ash Sidiq. Asal sekolah: Siswa kelas dua belas jurusan Teknik Jaringan Komputer dan Telekomunikasi, SMKIT Ihsanul Fikri. Saat ini aktif menjalani Praktik Kerja Lapangan industri bersama mitra Gamelab Indonesia. Berdomisili di Purworejo, Jawa Tengah. Dengan tujuan program studi Teknik Jaringan Komputer dan Telekomunikasi, serta telah tersertifikasi resmi MikroTik M T C N A dan M T C R E.",
+      en: "Hello, welcome. Here is the candidate profile. Full name: Raihan Ash Sidiq. High school: Twelfth grade student majoring in Computer Network and Telecommunications Engineering at SMKIT Ihsanul Fikri. Currently completing an industry internship with Gamelab Indonesia. Based in Purworejo, Central Java. Aspiring undergraduate in Computer Network and Telecommunications Engineering, officially certified in MikroTik MTCNA and MTCRE."
+    };
+
+    function resetVoiceUI() {
+      isSpeaking = false;
+      const btn = document.getElementById('voice-toggle');
       const eq = document.getElementById('eq-bars');
-      const label = document.getElementById('audio-label');
+      const label = document.getElementById('voice-label');
+      const idCard = document.getElementById('identity-card');
+      const cardText = document.getElementById('card-speaker-text');
 
-      if (!isAudioPlaying) {
-        if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContext();
-          masterGain = audioCtx.createGain();
-          masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          masterGain.connect(audioCtx.destination);
+      eq.classList.remove('eq-active');
+      btn.classList.remove('border-sky-400', 'bg-sky-950/50', 'text-sky-200');
+      label.innerText = 'Voice Bio';
+      idCard.classList.remove('ring-2', 'ring-sky-400/70', 'shadow-[0_0_35px_rgba(56,189,248,0.3)]');
+      cardText.innerText = currentLang === 'id' ? 'Bacakan' : 'Speak';
+    }
 
-          // Lowpass filter lembut untuk nuansa deep space
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(320, audioCtx.currentTime);
-          filter.connect(masterGain);
-
-          // Tiga osilator harmonis (Pad Kosmik: D2, A2, E3)
-          const freqs = [73.42, 110.00, 164.81];
-          freqs.forEach((f, idx) => {
-            const osc = audioCtx.createOscillator();
-            const oscGain = audioCtx.createGain();
-            osc.type = idx === 0 ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-            oscGain.gain.setValueAtTime(idx === 0 ? 0.25 : 0.1, audioCtx.currentTime);
-
-            // LFO perlahan untuk efek bernapas / gelombang ruang angkasa
-            const lfo = audioCtx.createOscillator();
-            const lfoGain = audioCtx.createGain();
-            lfo.frequency.setValueAtTime(0.12 + idx * 0.05, audioCtx.currentTime);
-            lfoGain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-            lfo.connect(lfoGain);
-            lfoGain.connect(oscGain.gain);
-
-            osc.connect(oscGain);
-            oscGain.connect(filter);
-            osc.start();
-            lfo.start();
-          });
-        }
-
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-
-        masterGain.gain.exponentialRampToValueAtTime(0.28, audioCtx.currentTime + 1.5);
-        isAudioPlaying = true;
-        eq.classList.add('eq-active');
-        btn.classList.add('border-sky-400', 'bg-sky-950/50', 'text-sky-200');
-        label.innerText = 'Audio On';
-      } else {
-        masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
-        setTimeout(() => {
-          if (!isAudioPlaying && audioCtx) audioCtx.suspend();
-        }, 850);
-        isAudioPlaying = false;
-        eq.classList.remove('eq-active');
-        btn.classList.remove('border-sky-400', 'bg-sky-950/50', 'text-sky-200');
-        label.innerText = 'Space Audio';
+    function toggleVoiceIntro() {
+      if (!('speechSynthesis' in window)) {
+        alert('Browser Anda belum mendukung fitur pembaca suara otomatis.');
+        return;
       }
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        resetVoiceUI();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(voiceScripts[currentLang]);
+      utterance.lang = currentLang === 'id' ? 'id-ID' : 'en-US';
+      utterance.rate = 0.98;
+      utterance.pitch = 1.0;
+
+      // Pilih suara yang paling sesuai dengan bahasa aktif jika tersedia
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice = voices.find(v => v.lang.toLowerCase().includes(currentLang === 'id' ? 'id' : 'en'));
+      if (matchedVoice) utterance.voice = matchedVoice;
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('eq-bars').classList.add('eq-active');
+        document.getElementById('voice-toggle').classList.add('border-sky-400', 'bg-sky-950/50', 'text-sky-200');
+        document.getElementById('voice-label').innerText = currentLang === 'id' ? 'Berbicara...' : 'Speaking...';
+        document.getElementById('identity-card').classList.add('ring-2', 'ring-sky-400/70', 'shadow-[0_0_35px_rgba(56,189,248,0.3)]');
+        document.getElementById('card-speaker-text').innerText = currentLang === 'id' ? 'Stop' : 'Stop';
+      };
+
+      utterance.onend = resetVoiceUI;
+      utterance.onerror = resetVoiceUI;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Pastikan daftar suara browser termuat awal
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
     // ==========================================
