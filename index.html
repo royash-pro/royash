@@ -716,4 +716,758 @@
 
         <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
           <button onclick="runQuickCmd('help')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-sky-300 transition">help</button>
-          <button onclick="runQuickCmd('whoami')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/
+          <button onclick="runQuickCmd('whoami')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-300 transition">whoami</button>
+          <button onclick="runQuickCmd('certs')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-300 transition">certs</button>
+          <button onclick="runQuickCmd('skills')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-zinc-300 transition">skills</button>
+          <button onclick="runQuickCmd('ping gamelab.id')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/40 text-purple-300 transition">ping gamelab.id</button>
+          <button onclick="runQuickCmd('clear')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-400/40 text-zinc-400 transition">clear</button>
+        </div>
+      </div>
+
+      <div id="cli-output" onclick="document.getElementById('cli-input').focus()" class="p-5 h-72 overflow-y-auto custom-scroll font-mono text-xs sm:text-sm space-y-2.5 cursor-text">
+        <div class="text-zinc-400">
+          RouterOS / Debian GNU/Linux 12 (tjkt-node) — <span class="text-sky-400">Raihan Ash Sidiq Interactive Shell</span>
+        </div>
+        <div class="text-zinc-500">
+          Ketik <span class="text-sky-300">'help'</span> untuk melihat daftar perintah yang tersedia.
+        </div>
+      </div>
+
+      <form id="cli-form" class="px-5 py-3.5 bg-white/[0.02] border-t border-white/10 flex items-center gap-2 font-mono text-xs sm:text-sm">
+        <span class="text-emerald-400 shrink-0">raihan@tjkt</span><span class="text-zinc-500">:</span><span class="text-purple-400">~</span><span class="text-sky-400">$</span>
+        <input 
+          id="cli-input" 
+          type="text" 
+          autocomplete="off" 
+          spellcheck="false" 
+          placeholder="ketik perintah lalu tekan Enter..." 
+          class="w-full bg-transparent text-zinc-100 placeholder-zinc-600 focus:outline-none"
+        />
+      </form>
+    </div>
+  </section>
+
+  <!-- Identitas Detail & Kontak -->
+  <section id="identitas" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+    <div id="kontak" class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden reveal">
+      <div class="absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-amethyst/35 blur-3xl pointer-events-none"></div>
+      <div class="grid md:grid-cols-12 gap-8 items-center relative z-10">
+        <div class="md:col-span-7 space-y-4">
+          <p data-i18n="contact_eyebrow" class="text-xs uppercase tracking-[0.2em] text-sky-400">Kontak & Informasi</p>
+          <h2 data-i18n="contact_title" class="font-serif text-3xl sm:text-4xl font-bold leading-snug">
+            Terhubung dengan Raihan Ash Sidiq
+          </h2>
+          <p data-i18n="contact_desc" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Berdomisili di <strong class="text-zinc-200">Purworejo, Jawa Tengah</strong>. Siap berdiskusi seputar teknologi jaringan komputer, telekomunikasi, maupun pengalaman PKL di bidang TJKT.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 space-y-3">
+          <a href="https://wa.me/6282265493361" target="_blank" class="accent-btn w-full py-3.5 px-6 rounded-2xl text-sm font-semibold flex items-center justify-between">
+            <span>WhatsApp</span>
+            <span>0822-6549-3361 →</span>
+          </a>
+          <a href="https://instagram.com/asheedieq_" target="_blank" class="w-full py-3.5 px-6 rounded-2xl text-sm font-medium border border-sky-400/30 bg-white/5 hover:bg-white/10 text-zinc-100 flex items-center justify-between transition">
+            <span>Instagram</span>
+            <span class="text-sky-300">@asheedieq_ →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8 text-center text-xs text-zinc-500">
+    <p>© 2026 <span class="text-sky-300/80">Raihan Ash Sidiq</span> • SMKIT Ihsanul Fikri × Gamelab Indonesia • Purworejo.</p>
+  </footer>
+
+  <!-- MODAL POP-UP DETAIL TOPOLOGI & SKRIP KONFIGURASI LAB -->
+  <div id="lab-modal" onclick="closeLabModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6">
+    <div onclick="event.stopPropagation()" class="w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scroll rounded-3xl bg-[#0A0C16] border border-sky-400/30 shadow-2xl shadow-purple-950/50 p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-sky-950/80 border border-sky-400/30 text-sky-300 mb-2"></span>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-zinc-100"></h3>
+        </div>
+        <button onclick="forceCloseModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-zinc-300 text-lg transition" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400">01 // Architecture & Topology</h4>
+        <p id="modal-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
+        <div id="modal-diagram" class="rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950/40 to-purple-950/30 border border-white/10 p-4 font-mono text-xs text-sky-200 overflow-x-auto"></div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-purple-400">02 // Configuration Snippet</h4>
+          <button onclick="copyModalScript(this)" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 text-xs font-mono text-sky-300 transition">Copy Script 📋</button>
+        </div>
+        <pre class="rounded-2xl bg-[#05060B] border border-white/10 p-4 overflow-x-auto custom-scroll font-mono text-xs text-emerald-300 leading-relaxed"><code id="modal-code"></code></pre>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400">03 // Verification & Troubleshooting</h4>
+        <ul id="modal-steps" class="space-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-5"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. FITUR BILINGUAL (INDONESIA / ENGLISH)
+    // ==========================================
+    let currentLang = 'id';
+
+    const translations = {
+      id: {
+        nav_exp: "Pengalaman PKL",
+        nav_cert: "Sertifikasi",
+        nav_tools: "Tools",
+        nav_lab: "Studi Kasus",
+        nav_contact: "Hubungi Saya",
+        hero_badge: "Siswa Kelas XII TJKT • SMKIT Ihsanul Fikri",
+        hero_desc: `Calon mahasiswa <strong class="text-sky-300 font-medium">Teknik Jaringan Komputer dan Telekomunikasi</strong> yang saat ini menempuh Praktik Kerja Lapangan (PKL) bersama mitra industri <strong class="text-purple-300 font-medium">Gamelab Indonesia</strong>, berfokus pada rekayasa jaringan MikroTik, Cisco, dan keamanan siber.`,
+        hero_cta_wa: "WhatsApp Saya",
+        hero_cta_cli: ">_ Buka Console CLI",
+        card_id_title: "Identitas Peserta",
+        card_name_lbl: "Nama Lengkap",
+        card_school_lbl: "Asal Sekolah",
+        card_school_val: "Kelas XII — SMKIT Ihsanul Fikri",
+        card_intern_lbl: "Mitra PKL Industri",
+        card_loc_lbl: "Domisili",
+        card_loc_val: "Purworejo, Jawa Tengah",
+        card_major_lbl: "Program Studi Tujuan",
+        card_major_val: "Teknik Jaringan Komputer dan Telekomunikasi",
+        exp_eyebrow: "Pengalaman Industri",
+        exp_title: "Ringkasan Proyek & Praktik Nyata",
+        exp_status: "Sedang Berlangsung • Praktik Kerja Lapangan (PKL)",
+        exp_role: "Peserta PKL Industri — Bidang Jaringan & Teknologi",
+        exp_partner: "Kolaborasi SMKIT Ihsanul Fikri × Mitra Industri Gamelab Indonesia",
+        exp_p1_t: "Perancangan & Simulasi Jaringan",
+        exp_p1_d: "Menerapkan standar konfigurasi jaringan skala produksi meliputi manajemen routing, segmentasi trafik, dan optimasi bandwidth berbasis skenario studi kasus industri.",
+        exp_p2_t: "Workflow & Dokumentasi Teknis",
+        exp_p2_d: "Terbiasa bekerja dengan target proyek terstruktur di bawah bimbingan mentor Gamelab Indonesia, termasuk penyusunan topologi dan laporan troubleshooting sistematis.",
+        exp_p3_t: "Administrasi Sistem & Hardening",
+        exp_p3_d: "Pengelolaan layanan Linux Server dan penerapan kebijakan keamanan jaringan dasar untuk menjaga keandalan serta integritas lalu lintas data.",
+        cert_eyebrow: "Kompetensi Teknis",
+        cert_title: "Sertifikasi & Keahlian",
+        cert_verify: "Validasi Sertifikat MikroTik Resmi",
+        cert_mtcna_d: "Konfigurasi dasar RouterOS, firewall, DHCP, bridging, wireless, serta manajemen bandwidth jaringan.",
+        cert_mtcre_d: "Perancangan routing dinamis (OSPF), static routing tingkat lanjut, VPN tunneling, dan redundansi jalur jaringan.",
+        cert_ehe_d: "Pemahaman fundamental keamanan informasi, identifikasi kerentanan sistem, serta mitigasi ancaman siber.",
+        cert_cisco_d: "Implementasi VLAN, Inter-VLAN Routing, switching enterprise, subnetting, dan simulasi topologi skala menengah.",
+        cert_mk_d: "Pengelolaan infrastruktur jaringan berbasis MikroTik secara menyeluruh, mulai dari load balancing multi-ISP, hotspot management, failover, hingga troubleshooting lalu lintas jaringan secara real-time.",
+        cert_id_lbl: "No. Sertifikat:",
+        cert_date_lbl: "Terbit / Berlaku:",
+        cert_pdf_link: "Lihat Berkas Sertifikat (PDF) ↗",
+        tools_eyebrow: "Perangkat & Lingkungan Kerja",
+        tools_title: "Tools yang Dikuasai",
+        tool_wb: "Administrasi & konfigurasi perangkat MikroTik RouterOS.",
+        tool_g3: "Emulasi topologi jaringan kompleks multi-vendor.",
+        tool_eve: "Virtual lab environment untuk pengujian routing & enterprise network.",
+        tool_cpt: "Simulasi switching, VLAN, dan arsitektur jaringan Cisco.",
+        tool_ws: "Analisis paket data jaringan dan troubleshooting protokol.",
+        tool_nm: "Network discovery, port scanning, dan audit keamanan host.",
+        tool_lnx: "Administrasi sistem berbasis CLI, manajemen layanan jaringan (DNS, DHCP, Web Server, SSH), dan konfigurasi keamanan server.",
+        lab_eyebrow: "Implementasi Teknis",
+        lab_title: "Studi Kasus & Lab Jaringan",
+        lab_hint: "Klik kartu studi kasus untuk melihat skrip konfigurasi & alur troubleshooting",
+        lab_btn: "Lihat Konfigurasi ↗",
+        lab1_d: "Perancangan topologi multi-router dengan protokol OSPF dan mekanisme failover otomatis untuk menjaga ketersediaan koneksi jaringan.",
+        lab2_t: "Segmentasi VLAN & Hardening Keamanan",
+        lab2_d: "Isolasi lalu lintas antar-divisi menggunakan VLAN, Access Control List (ACL), dan pengamanan port switch Cisco.",
+        cli_hint: `Ketik perintah di bawah (contoh: <code class="text-sky-300 font-mono">help</code>, <code class="text-sky-300 font-mono">whoami</code>, <code class="text-sky-300 font-mono">certs</code>, <code class="text-sky-300 font-mono">skills</code>, <code class="text-sky-300 font-mono">ping gamelab.id</code>) atau klik tombol perintah cepat.`,
+        contact_eyebrow: "Kontak & Informasi",
+        contact_title: "Terhubung dengan Raihan Ash Sidiq",
+        contact_desc: `Berdomisili di <strong class="text-zinc-200">Purworejo, Jawa Tengah</strong>. Siap berdiskusi seputar teknologi jaringan komputer, telekomunikasi, maupun pengalaman PKL di bidang TJKT.`
+      },
+      en: {
+        nav_exp: "Internship",
+        nav_cert: "Certifications",
+        nav_tools: "Tools",
+        nav_lab: "Case Studies",
+        nav_contact: "Contact Me",
+        hero_badge: "12th Grade Network Engineering Student • SMKIT Ihsanul Fikri",
+        hero_desc: `Prospective <strong class="text-sky-300 font-medium">Computer Network & Telecommunications Engineering</strong> undergraduate currently completing an industry internship with <strong class="text-purple-300 font-medium">Gamelab Indonesia</strong>, specializing in MikroTik, Cisco, and cybersecurity.`,
+        hero_cta_wa: "Message on WhatsApp",
+        hero_cta_cli: ">_ Open CLI Console",
+        card_id_title: "Candidate Profile",
+        card_name_lbl: "Full Name",
+        card_school_lbl: "High School",
+        card_school_val: "12th Grade — SMKIT Ihsanul Fikri",
+        card_intern_lbl: "Industry Internship Partner",
+        card_loc_lbl: "Location",
+        card_loc_val: "Purworejo, Central Java, Indonesia",
+        card_major_lbl: "Target Undergraduate Major",
+        card_major_val: "Computer Network & Telecommunications Engineering",
+        exp_eyebrow: "Industry Experience",
+        exp_title: "Projects & Practical Experience",
+        exp_status: "Ongoing • Industry Internship (PKL)",
+        exp_role: "Network & Technology Intern",
+        exp_partner: "SMKIT Ihsanul Fikri × Gamelab Indonesia Collaboration",
+        exp_p1_t: "Network Design & Simulation",
+        exp_p1_d: "Implementing production-grade network configurations including dynamic routing, traffic segmentation, and bandwidth optimization based on industry case studies.",
+        exp_p2_t: "Technical Workflow & Documentation",
+        exp_p2_d: "Experienced in structured project delivery under Gamelab Indonesia mentorship, including topology blueprints and systematic troubleshooting reports.",
+        exp_p3_t: "System Administration & Hardening",
+        exp_p3_d: "Managing Linux Server services and applying baseline network security policies to ensure reliability and data traffic integrity.",
+        cert_eyebrow: "Technical Competencies",
+        cert_title: "Certifications & Skills",
+        cert_verify: "Official MikroTik Certificate Verification",
+        cert_mtcna_d: "Core RouterOS configuration, firewall filtering, DHCP, bridging, wireless setup, and network bandwidth management.",
+        cert_mtcre_d: "Dynamic routing architecture (OSPF), advanced static routing, VPN tunneling, and link redundancy.",
+        cert_ehe_d: "Information security fundamentals, system vulnerability assessment, and cyber threat mitigation.",
+        cert_cisco_d: "VLAN implementation, Inter-VLAN Routing, enterprise switching, subnetting, and mid-scale topology simulation.",
+        cert_mk_d: "End-to-end MikroTik infrastructure management, from multi-ISP load balancing, hotspot management, failover, to real-time traffic troubleshooting.",
+        cert_id_lbl: "Certificate ID:",
+        cert_date_lbl: "Issued / Valid:",
+        cert_pdf_link: "View Certificate File (PDF) ↗",
+        tools_eyebrow: "Software & Lab Environment",
+        tools_title: "Tools & Technologies",
+        tool_wb: "Administration & configuration utility for MikroTik RouterOS.",
+        tool_g3: "Complex multi-vendor network topology emulation.",
+        tool_eve: "Virtual lab environment for routing & enterprise network testing.",
+        tool_cpt: "Switching, VLAN, and Cisco network architecture simulation.",
+        tool_ws: "Network packet capture analysis and protocol troubleshooting.",
+        tool_nm: "Network discovery, port scanning, and host security auditing.",
+        tool_lnx: "CLI-based system administration, network services (DNS, DHCP, Web Server, SSH), and server hardening.",
+        lab_eyebrow: "Technical Implementation",
+        lab_title: "Network Lab & Case Studies",
+        lab_hint: "Click any case study card to inspect configuration scripts & troubleshooting flow",
+        lab_btn: "View Config ↗",
+        lab1_d: "Multi-router topology design utilizing OSPF dynamic routing and automated failover mechanisms to ensure high network availability.",
+        lab2_t: "VLAN Segmentation & Security Hardening",
+        lab2_d: "Inter-departmental traffic isolation using IEEE 802.1Q VLANs, Extended ACLs, and Cisco switch port security.",
+        cli_hint: `Type a command below (e.g. <code class="text-sky-300 font-mono">help</code>, <code class="text-sky-300 font-mono">whoami</code>, <code class="text-sky-300 font-mono">certs</code>, <code class="text-sky-300 font-mono">skills</code>, <code class="text-sky-300 font-mono">ping gamelab.id</code>) or click a quick-command button.`,
+        contact_eyebrow: "Contact & Information",
+        contact_title: "Connect with Raihan Ash Sidiq",
+        contact_desc: `Based in <strong class="text-zinc-200">Purworejo, Central Java</strong>. Open to discussions regarding computer networking, telecommunications, and TJKT industry internships.`
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      document.documentElement.lang = currentLang;
+      document.getElementById('lang-label').innerText = currentLang.toUpperCase();
+
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+    }
+
+    // ==========================================
+    // 2. SPACE AMBIENT AUDIO SYNTHESIZER (WEB AUDIO API)
+    // ==========================================
+    let audioCtx = null;
+    let masterGain = null;
+    let isAudioPlaying = false;
+
+    function toggleSpaceAudio() {
+      const btn = document.getElementById('audio-toggle');
+      const eq = document.getElementById('eq-bars');
+      const label = document.getElementById('audio-label');
+
+      if (!isAudioPlaying) {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+
+          // Lowpass filter lembut untuk nuansa deep space
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+          filter.connect(masterGain);
+
+          // Tiga osilator harmonis (Pad Kosmik: D2, A2, E3)
+          const freqs = [73.42, 110.00, 164.81];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const oscGain = audioCtx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+            oscGain.gain.setValueAtTime(idx === 0 ? 0.25 : 0.1, audioCtx.currentTime);
+
+            // LFO perlahan untuk efek bernapas / gelombang ruang angkasa
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.setValueAtTime(0.12 + idx * 0.05, audioCtx.currentTime);
+            lfoGain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            lfo.connect(lfoGain);
+            lfoGain.connect(oscGain.gain);
+
+            osc.connect(oscGain);
+            oscGain.connect(filter);
+            osc.start();
+            lfo.start();
+          });
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        masterGain.gain.exponentialRampToValueAtTime(0.28, audioCtx.currentTime + 1.5);
+        isAudioPlaying = true;
+        eq.classList.add('eq-active');
+        btn.classList.add('border-sky-400', 'bg-sky-950/50', 'text-sky-200');
+        label.innerText = 'Audio On';
+      } else {
+        masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+        setTimeout(() => {
+          if (!isAudioPlaying && audioCtx) audioCtx.suspend();
+        }, 850);
+        isAudioPlaying = false;
+        eq.classList.remove('eq-active');
+        btn.classList.remove('border-sky-400', 'bg-sky-950/50', 'text-sky-200');
+        label.innerText = 'Space Audio';
+      }
+    }
+
+    // ==========================================
+    // 3. DATA & LOGIKA MODAL DETAIL LAB
+    // ==========================================
+    const labData = {
+      ospf: {
+        badge: "MikroTik RouterOS • MTCRE • EVE-NG",
+        title: "Dynamic Routing OSPF & Failover Dual-ISP",
+        desc: "Implementasi jaringan multi-router dengan protokol dynamic routing OSPF (Area 0 Backbone) yang dipadukan dengan mekanisme failover otomatis menggunakan Check-Gateway & Netwatch untuk menjamin ketersediaan koneksi tanpa downtime.",
+        diagram: `[ISP-1 Utama] ──(ether1)──┐\n                          ├── [R1-Core Gateway] ══(OSPF Area 0)══ [R2-Distribusi] ── [Client LAN]\n[ISP-2 Backup] ─(ether2)──┘           │                                    │\n                                       └──────────(Backup Link)─────────────┘`,
+        code: `# 1. Konfigurasi Instance & Area OSPF (RouterOS v7)
+/routing ospf instance add name=ospf-core router-id=10.255.255.1
+/routing ospf area add name=backbone area-id=0.0.0.0 instance=ospf-core
+
+# 2. Interface Template Point-to-Point Antar Router
+/routing ospf interface-template add area=backbone interfaces=ether3,ether4 type=ptp cost=10
+
+# 3. Failover Dual-ISP dengan Recursive Routing & Distance
+/ip route add dst-address=8.8.8.8/32 gateway=192.168.1.1 scope=10
+/ip route add dst-address=0.0.0.0/0 gateway=8.8.8.8 check-gateway=ping distance=1 target-scope=11
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.2.1 distance=2 comment="Backup ISP-2"`,
+        steps: [
+          "Memeriksa pembentukan adjacency neighbor OSPF hingga status mencapai 'Full' menggunakan perintah /routing ospf neighbor print.",
+          "Menguji simulasi pemutusan link utama ISP-1 di EVE-NG dan memastikan tabel routing berpindah otomatis ke ISP-2 dalam hitungan detik.",
+          "Melakukan traceroute dari sisi klien untuk memverifikasi jalur terpendek (Shortest Path First) saat semua link kembali normal."
+        ]
+      },
+      vlan: {
+        badge: "Cisco IOS • Linux Server • Network Security",
+        title: "Segmentasi VLAN & Hardening Keamanan Switch",
+        desc: "Isolasi trafik jaringan antar-divisi (Manajemen, Teknis, dan Tamu) menggunakan IEEE 802.1Q VLAN Trunking, pembatasan akses antar-segmen melalui Extended Access Control List (ACL), serta pengamanan port fisik switch.",
+        diagram: `[Core Router / Firewall] ══(802.1Q Trunk)══ [Cisco Catalyst Switch]\n                                                ├── Fa0/1-8  : VLAN 10 (Admin & Server)\n                                                ├── Fa0/9-16 : VLAN 20 (Staff TJKT)\n                                                └── Fa0/17-24: VLAN 30 (Guest - Isolated)`,
+        code: `! 1. Pembuatan VLAN & Konfigurasi Trunk Port
+vlan 10
+ name ADMIN_SERVER
+vlan 20
+ name STAFF_TJKT
+vlan 30
+ name GUEST_WIFI
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+
+! 2. Port Security & BPDU Guard pada Access Port
+interface range FastEthernet0/1 - 8
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+
+! 3. Extended ACL Isolasi VLAN Guest ke Server
+ip access-list extended BLOCK_GUEST_TO_SERVER
+ deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip any any`,
+        steps: [
+          "Memverifikasi status trunking dan daftar VLAN aktif menggunakan perintah 'show interfaces trunk' dan 'show vlan brief'.",
+          "Melakukan uji penetrasi dasar (Nmap & ping test) dari VLAN 30 menuju segmen server VLAN 10 untuk memastikan ACL memblokir akses ilegal.",
+          "Menguji fitur Port-Security dengan menghubungkan MAC address tidak terdaftar dan memantau log 'Security Violation' pada switch."
+        ]
+      }
+    };
+
+    function openLabModal(key) {
+      const data = labData[key];
+      if (!data) return;
+      document.getElementById('modal-badge').innerText = data.badge;
+      document.getElementById('modal-title').innerText = data.title;
+      document.getElementById('modal-desc').innerText = data.desc;
+      document.getElementById('modal-diagram').innerText = data.diagram;
+      document.getElementById('modal-code').innerText = data.code;
+
+      const stepsEl = document.getElementById('modal-steps');
+      stepsEl.innerHTML = data.steps.map(s => `<li>${s}</li>`).join('');
+
+      const modal = document.getElementById('lab-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceCloseModal() {
+      const modal = document.getElementById('lab-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeLabModal(e) {
+      if (e.target.id === 'lab-modal') forceCloseModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') forceCloseModal();
+    });
+
+    function copyModalScript(btn) {
+      const code = document.getElementById('modal-code').innerText;
+      navigator.clipboard.writeText(code);
+      const orig = btn.innerText;
+      btn.innerText = 'Copied ✓';
+      setTimeout(() => btn.innerText = orig, 2000);
+    }
+
+    // ==========================================
+    // 4. TERMINAL CLI INTERAKTIF
+    // ==========================================
+    const cliForm = document.getElementById('cli-form');
+    const cliInput = document.getElementById('cli-input');
+    const cliOutput = document.getElementById('cli-output');
+
+    const commands = {
+      help: () => `Available commands:<br>
+        <span class="text-sky-300">whoami</span>          - Candidate profile & academic target<br>
+        <span class="text-sky-300">certs</span>           - Official certifications (MTCNA, MTCRE, EHE)<br>
+        <span class="text-sky-300">skills</span>          - Technical skills & network lab tools<br>
+        <span class="text-sky-300">pkl</span>             - Industry internship details (Gamelab Indonesia)<br>
+        <span class="text-sky-300">ping gamelab.id</span> - Test latency to internship partner server<br>
+        <span class="text-sky-300">contact</span>         - Show WhatsApp & Instagram links<br>
+        <span class="text-sky-300">clear</span>           - Clear terminal screen`,
+      whoami: () => `<span class="text-emerald-300">Name</span>     : Raihan Ash Sidiq<br>
+        <span class="text-emerald-300">School</span>   : 12th Grade — SMKIT Ihsanul Fikri<br>
+        <span class="text-emerald-300">Location</span> : Purworejo, Central Java, Indonesia<br>
+        <span class="text-emerald-300">Target</span>   : Computer Network & Telecommunications Engineering (TJKT)`,
+      certs: () => `[✓] <span class="text-sky-300">MTCNA</span> — MikroTik Certified Network Associate (ID: <span class="text-amber-300">2604NA6069</span> | Valid: 2026-2029)<br>
+        [✓] <span class="text-purple-300">MTCRE</span> — MikroTik Certified Routing Engineer (ID: <span class="text-amber-300">2605RE2265</span> | Valid: 2026-2029)<br>
+        [✓] <span class="text-indigo-300">EHE</span>   — Ethical Hacking Essentials (Network Security)`,
+      skills: () => `<span class="text-sky-300">Core</span>  : MikroTik RouterOS, Cisco IOS, Dynamic Routing (OSPF), VLAN, Firewall, Network Security<br>
+        <span class="text-purple-300">Tools</span> : Winbox, GNS3, EVE-NG, Cisco Packet Tracer, Wireshark, Nmap, Linux Server (Ubuntu/Debian)`,
+      pkl: () => `<span class="text-purple-300">Status</span>  : Ongoing Industry Internship (PKL) — XII TJKT<br>
+        <span class="text-sky-300">Partner</span> : Gamelab Indonesia — Network infrastructure, enterprise workflow & server administration.`,
+      contact: () => `WhatsApp  : <a href="https://wa.me/6282265493361" target="_blank" class="text-sky-300 underline">0822-6549-3361</a><br>
+        Instagram : <a href="https://instagram.com/asheedieq_" target="_blank" class="text-purple-300 underline">@asheedieq_</a>`
+    };
+
+    function appendCliLine(htmlContent) {
+      const div = document.createElement('div');
+      div.className = 'leading-relaxed text-zinc-300';
+      div.innerHTML = htmlContent;
+      cliOutput.appendChild(div);
+      cliOutput.scrollTop = cliOutput.scrollHeight;
+    }
+
+    function executeCommand(rawCmd) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+      const lower = cmd.toLowerCase();
+
+      appendCliLine(`<span class="text-emerald-400">raihan@tjkt</span>:<span class="text-purple-400">~</span><span class="text-sky-400">$</span> <span class="text-zinc-100">${cmd}</span>`);
+
+      if (lower === 'clear') {
+        cliOutput.innerHTML = '';
+        return;
+      }
+
+      if (lower.startsWith('ping')) {
+        const target = cmd.split(' ')[1] || 'gamelab.id';
+        appendCliLine(`<span class="text-zinc-400">PING ${target} (103.147.154.22): 56 data bytes</span>`);
+        const latencies = ['12.4 ms', '11.8 ms', '13.1 ms', '11.9 ms'];
+        latencies.forEach((ms, i) => {
+          setTimeout(() => {
+            appendCliLine(`64 bytes from ${target}: icmp_seq=${i + 1} ttl=57 time=<span class="text-emerald-400">${ms}</span>`);
+            if (i === latencies.length - 1) {
+              appendCliLine(`<span class="text-sky-300">--- ${target} ping statistics --- 4 packets transmitted, 4 received, 0% packet loss</span>`);
+            }
+          }, (i + 1) * 320);
+        });
+        return;
+      }
+
+      if (commands[lower]) {
+        appendCliLine(commands[lower]());
+      } else {
+        appendCliLine(`<span class="text-rose-400">bash: ${cmd}: command not found.</span> Type <span class="text-sky-300">'help'</span> for available commands.`);
+      }
+    }
+
+    cliForm.addEventListener('submit', e => {
+      e.preventDefault();
+      executeCommand(cliInput.value);
+      cliInput.value = '';
+    });
+
+    function runQuickCmd(cmd) {
+      executeCommand(cmd);
+    }
+
+    // ==========================================
+    // 5. SCROLL PROGRESS, TYPEWRITER & REVEAL
+    // ==========================================
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+    });
+
+    const roles = [
+      "Network Engineering Enthusiast",
+      "MikroTik Certified (MTCNA & MTCRE)",
+      "Industry Intern @ Gamelab Indonesia",
+      "Prospective TJKT Undergraduate"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typeEl = document.getElementById('typewriter-text');
+
+    function typeLoop() {
+      const currentText = roles[roleIndex];
+      if (isDeleting) {
+        typeEl.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typeEl.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 35 : 70;
+      if (!isDeleting && charIndex === currentText.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 400;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('active');
+          }, idx * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ==========================================
+    // 6. SPOTLIGHT & 3D TILT EFFECT
+    // ==========================================
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        if (card.classList.contains('tilt-card')) {
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4;
+          const rotateY = ((x - centerX) / centerX) * 4;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (card.classList.contains('tilt-card')) {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        }
+      });
+    });
+
+    // ==========================================
+    // 7. SPACE & SATELLITE NETWORK CANVAS
+    // ==========================================
+    const canvas = document.getElementById('space-network-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let nodes = [];
+    let shootingStars = [];
+    let mouse = { x: null, y: null };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    class Star {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.4 + 0.2;
+        this.alpha = Math.random();
+        this.twinkleSpeed = (Math.random() * 0.015) + 0.004;
+      }
+      update() {
+        this.alpha += this.twinkleSpeed;
+        if (this.alpha > 1 || this.alpha < 0.15) this.twinkleSpeed *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224, 242, 254, ${this.alpha * 0.7})`;
+        ctx.fill();
+      }
+    }
+
+    class ShootingStar {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width * 1.2;
+        this.y = Math.random() * canvas.height * 0.4;
+        this.len = Math.random() * 90 + 40;
+        this.speed = Math.random() * 7 + 5;
+        this.opacity = 0;
+        this.active = false;
+        this.wait = Math.random() * 260 + 80;
+      }
+      update() {
+        if (!this.active) {
+          this.wait--;
+          if (this.wait <= 0) {
+            this.active = true;
+            this.opacity = 0.85;
+          }
+          return;
+        }
+        this.x -= this.speed;
+        this.y += this.speed * 0.55;
+        this.opacity -= 0.012;
+        if (this.opacity <= 0 || this.x < -100 || this.y > canvas.height + 100) {
+          this.reset();
+        }
+      }
+      draw() {
+        if (!this.active) return;
+        const grad = ctx.createLinearGradient(this.x, this.y, this.x + this.len, this.y - this.len * 0.55);
+        grad.addColorStop(0, `rgba(56, 189, 248, ${this.opacity})`);
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x + this.len, this.y - this.len * 0.55);
+        ctx.stroke();
+      }
+    }
+
+    class NetworkNode {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
+        this.radius = Math.random() * 1.8 + 1;
+        this.color = Math.random() > 0.5 ? '#38BDF8' : '#A855F7';
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    const starCount = Math.min(95, Math.floor(window.innerWidth / 14));
+    const nodeCount = Math.min(42, Math.floor(window.innerWidth / 32));
+    for (let i = 0; i < starCount; i++) stars.push(new Star());
+    for (let i = 0; i < nodeCount; i++) nodes.push(new NetworkNode());
+    shootingStars.push(new ShootingStar(), new ShootingStar());
+
+    function animateSpaceNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      stars.forEach(s => { s.update(); s.draw(); });
+      shootingStars.forEach(m => { m.update(); m.draw(); });
+
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].update();
+        nodes[i].draw();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 140)})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const dx = nodes[i].x - mouse.x;
+          const dy = nodes[i].y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 170) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(168, 85, 247, ${0.35 * (1 - dist / 170)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateSpaceNetwork);
+    }
+    animateSpaceNetwork();
+
+    // ==========================================
+    // 8. SALIN NOMOR SERTIFIKAT
+    // ==========================================
+    function copyCert(certNumber, btn) {
+      navigator.clipboard.writeText(certNumber);
+      const original = btn.innerText;
+      btn.innerText = 'Copied ✓';
+      setTimeout(() => btn.innerText = original, 2000);
+    }
+  </script>
+</body>
+</html>
